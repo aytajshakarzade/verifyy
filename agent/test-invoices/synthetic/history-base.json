@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "history_id": "HIST-SYNTHETIC",
+  "records": [
+    {
+      "document_id": "SYN-H01",
+      "supplier_tax_id": "TEST0000001",
+      "supplier_name": "Synthetic Steel Supplies LLC",
+      "invoice_number": "SSS-2026-0080",
+      "invoice_date": "2026-08-12",
+      "grand_total": "612.00",
+      "currency": "AZN",
+      "bank_account_fingerprint": "aaf1d94da48f789a",
+      "bank_account_masked": "****1234",
+      "review_outcome": "paid"
+    },
+    {
+      "document_id": "SYN-H02",
+      "supplier_tax_id": "TEST0000001",
+      "supplier_name": "Synthetic Steel Supplies LLC",
+      "invoice_number": "SSS-2026-0083",
+      "invoice_date": "2026-09-05",
+      "grand_total": "676.80",
+      "currency": "AZN",
+      "bank_account_fingerprint": "aaf1d94da48f789a",
+      "bank_account_masked": "****1234",
+      "review_outcome": "paid"
+    },
+    {
+      "document_id": "SYN-H03",
+      "supplier_tax_id": "TEST0000001",
+      "supplier_name": "Synthetic Steel Supplies LLC",
+      "invoice_number": "SSS-2026-0087",
+      "invoice_date": "2026-09-20",
+      "grand_total": "702.40",
+      "currency": "AZN",
+      "bank_account_fingerprint": "aaf1d94da48f789a",
+      "bank_account_masked": "****1234",
+      "review_outcome": "paid"
+    },
+    {
+      "document_id": "SYN-H04",
+      "supplier_tax_id": "TEST0000001",
+      "supplier_name": "Synthetic Steel Supplies LLC",
+      "invoice_number": "SSS-2026-0090",
+      "invoice_date": "2026-10-03",
+      "grand_total": "655.20",
+      "currency": "AZN",
+      "bank_account_fingerprint": "aaf1d94da48f789a",
+      "bank_account_masked": "****1234",
+      "review_outcome": "paid"
+    },
+    {
+      "document_id": "SYN-H05",
+      "supplier_tax_id": "TEST0000001",
+      "supplier_name": "Synthetic Steel Supplies LLC",
+      "invoice_number": "SSS-2026-0094",
+      "invoice_date": "2026-10-17",
+      "grand_total": "731.50",
+      "currency": "AZN",
+      "bank_account_fingerprint": "aaf1d94da48f789a",
+      "bank_account_masked": "****1234",
+      "review_outcome": "paid"
+    },
+    {
+      "document_id": "SYN-H06",
+      "supplier_tax_id": "TEST0000001",
+      "supplier_name": "Synthetic Steel Supplies LLC",
+      "invoice_number": "SSS-2026-0098",
+      "invoice_date": "2026-10-28",
+      "grand_total": "690.00",
+      "currency": "AZN",
+      "bank_account_fingerprint": "aaf1d94da48f789a",
+      "bank_account_masked": "****1234",
+      "review_outcome": "paid"
+    }
+  ]
+}

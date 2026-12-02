@@ -1,0 +1,98 @@
+{
+  "description": "Inputs for each synthetic scenario. Paths are relative to the project root. as_of fixes the verification date so results are reproducible.",
+  "as_of": "2026-12-01",
+  "jurisdiction": "XX-TEST",
+  "scenarios": [
+    {
+      "id": "syn-001-correct",
+      "invoice": "test-invoices/synthetic/syn-001-correct.json",
+      "po": "test-invoices/synthetic/po-7781.json",
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-001-correct.pdf"
+    },
+    {
+      "id": "syn-002-wrong-subtotal",
+      "invoice": "test-invoices/synthetic/syn-002-wrong-subtotal.json",
+      "po": "test-invoices/synthetic/po-7781.json",
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-002-wrong-subtotal.pdf"
+    },
+    {
+      "id": "syn-003-wrong-vat",
+      "invoice": "test-invoices/synthetic/syn-003-wrong-vat.json",
+      "po": "test-invoices/synthetic/po-7781.json",
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-003-wrong-vat.pdf"
+    },
+    {
+      "id": "syn-004-duplicate",
+      "invoice": "test-invoices/synthetic/syn-004-duplicate.json",
+      "po": null,
+      "history": "test-invoices/synthetic/history-with-syn-001.json",
+      "pdf": "test-invoices/pdf/syn-004-duplicate.pdf"
+    },
+    {
+      "id": "syn-005-supplier-mismatch",
+      "invoice": "test-invoices/synthetic/syn-005-supplier-mismatch.json",
+      "po": "test-invoices/synthetic/po-7781.json",
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-005-supplier-mismatch.pdf"
+    },
+    {
+      "id": "syn-006-quantity-mismatch",
+      "invoice": "test-invoices/synthetic/syn-006-quantity-mismatch.json",
+      "po": "test-invoices/synthetic/po-7781.json",
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-006-quantity-mismatch.pdf"
+    },
+    {
+      "id": "syn-007-missing-fields",
+      "invoice": "test-invoices/synthetic/syn-007-missing-fields.json",
+      "po": null,
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-007-missing-fields.pdf"
+    },
+    {
+      "id": "syn-008-unreadable",
+      "invoice": "test-invoices/synthetic/syn-008-unreadable.json",
+      "po": null,
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-008-unreadable.pdf"
+    },
+    {
+      "id": "syn-009-unusual-amount",
+      "invoice": "test-invoices/synthetic/syn-009-unusual-amount.json",
+      "po": null,
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-009-unusual-amount.pdf"
+    },
+    {
+      "id": "syn-010-multiple",
+      "invoice": "test-invoices/synthetic/syn-010-multiple.json",
+      "po": "test-invoices/synthetic/po-7781-b.json",
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-010-multiple.pdf"
+    },
+    {
+      "id": "syn-011-scanned-wrong-vat",
+      "invoice": "test-invoices/synthetic/syn-011-scanned-wrong-vat.json",
+      "po": "test-invoices/synthetic/po-7781.json",
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-011-scanned-wrong-vat.pdf"
+    },
+    {
+      "id": "syn-012-az-multipage",
+      "invoice": "test-invoices/synthetic/syn-012-az-multipage.json",
+      "po": null,
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-012-az-multipage.pdf"
+    },
+    {
+      "id": "syn-013-ru-wrong-total",
+      "invoice": "test-invoices/synthetic/syn-013-ru-wrong-total.json",
+      "po": null,
+      "history": "test-invoices/synthetic/history-base.json",
+      "pdf": "test-invoices/pdf/syn-013-ru-wrong-total.pdf"
+    }
+  ]
+}

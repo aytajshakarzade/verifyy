@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "jurisdictions": {
+    "XX-TEST": {
+      "name": "Synthetic test jurisdiction (NOT A REAL COUNTRY)",
+      "status": "synthetic",
+      "source": "synthetic test data only - never use for real accounting",
+      "confirmed_by": null,
+      "confirmed_on": null,
+      "rates": [
+        { "rate": "0.20", "label": "standard (synthetic)", "valid_from": "2000-01-01", "valid_to": null },
+        { "rate": "0.10", "label": "reduced (synthetic)", "valid_from": "2000-01-01", "valid_to": null },
+        { "rate": "0.00", "label": "zero (synthetic)", "valid_from": "2000-01-01", "valid_to": null }
+      ]
+    }
+  }
+}

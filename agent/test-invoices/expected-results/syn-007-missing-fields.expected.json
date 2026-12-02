@@ -1,0 +1,24 @@
+{
+  "scenario": "syn-007-missing-fields",
+  "overall_status": "INCOMPLETE",
+  "expected_findings": [
+    {
+      "rule_code": "REQ_FIELD_MISSING",
+      "category": "MISSING_INFORMATION",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "REQ_FIELD_MISSING",
+      "category": "MISSING_INFORMATION",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "INPUT_UNUSABLE",
+      "category": "MISSING_INFORMATION",
+      "severity": "MEDIUM"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Invoice number and supplier tax ID missing; line 2 unit price missing so its line check is NOT_PERFORMED. Missing is reported as missing, not as incorrect. Optional due date missing produces no finding.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "rounding_mode": "ROUND_HALF_UP",
+  "rounding_tolerance": "0.01",
+  "currency_decimal_places": {
+    "AZN": 2,
+    "EUR": 2,
+    "USD": 2,
+    "GBP": 2,
+    "TRY": 2,
+    "RUB": 2,
+    "GEL": 2,
+    "JPY": 0
+  },
+  "duplicate_detection": {
+    "near_duplicate_window_days": 30
+  },
+  "unusual_amount": {
+    "min_history": 5,
+    "factor": "3"
+  },
+  "severity_overrides": {},
+  "notes": [
+    "rounding_mode and rounding_tolerance are defaults chosen for the synthetic test set. Confirm them with the finance team before real use and record the decision in memory/notes.md.",
+    "unusual_amount.factor: an invoice is flagged when its grand total is >= factor x or <= 1/factor x the supplier's historical median (same currency).",
+    "severity_overrides lets the finance team raise or lower the severity of a rule_code without changing code, e.g. {\"PO_QTY_UNDER\": \"INFO\"}."
+  ]
+}

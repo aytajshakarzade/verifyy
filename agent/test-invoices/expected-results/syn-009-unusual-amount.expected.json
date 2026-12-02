@@ -1,0 +1,14 @@
+{
+  "scenario": "syn-009-unusual-amount",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "RISK_UNUSUAL_AMOUNT",
+      "category": "POTENTIAL_RISK",
+      "severity": "MEDIUM"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Grand total 7980.00 vs historical median 683.40 (ratio 11.6769) exceeds factor 3. Certainty POSSIBLE.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

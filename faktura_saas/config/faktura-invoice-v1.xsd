@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FAKTURA VERIFY own interchange format (v1). This is NOT an SAP IDoc, a 1C exchange format
+     or the official e-qaimə format; those require the customer's own specification (see ERP-INTEGRATION.md). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:faktura-verify:invoice:v1"
+           xmlns="urn:faktura-verify:invoice:v1"
+           elementFormDefault="qualified">
+  <xs:simpleType name="Amount">
+    <xs:restriction base="xs:decimal"/>
+  </xs:simpleType>
+  <xs:simpleType name="OptDate">
+    <xs:union memberTypes="xs:date">
+      <xs:simpleType><xs:restriction base="xs:string"><xs:length value="0"/></xs:restriction></xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:complexType name="Party">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="TaxId" type="xs:string"/>
+      <xs:element name="Address" type="xs:string" minOccurs="0"/>
+      <xs:element name="BankAccount" type="xs:string" minOccurs="0"/>
+      <xs:element name="ErpCode" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Invoice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Number" type="xs:string"/>
+        <xs:element name="IssueDate" type="xs:date"/>
+        <xs:element name="DueDate" type="OptDate"/>
+        <xs:element name="Currency">
+          <xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[A-Z]{3}"/></xs:restriction></xs:simpleType>
+        </xs:element>
+        <xs:element name="Seller" type="Party"/>
+        <xs:element name="Buyer" type="Party"/>
+        <xs:element name="Lines">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Line" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="No" type="xs:positiveInteger"/>
+                    <xs:element name="Code" type="xs:string"/>
+                    <xs:element name="ErpCode" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Name" type="xs:string"/>
+                    <xs:element name="Quantity" type="Amount"/>
+                    <xs:element name="Unit" type="xs:string"/>
+                    <xs:element name="UnitPrice" type="Amount"/>
+                    <xs:element name="Discount" type="Amount"/>
+                    <xs:element name="TaxCode" type="xs:string"/>
+                    <xs:element name="VatRate" type="xs:string"/>
+                    <xs:element name="Net" type="Amount"/>
+                    <xs:element name="Vat" type="Amount"/>
+                    <xs:element name="Total" type="Amount"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Totals">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Gross" type="Amount"/>
+              <xs:element name="Discount" type="Amount"/>
+              <xs:element name="Net" type="Amount"/>
+              <xs:element name="Vat" type="Amount"/>
+              <xs:element name="Grand" type="Amount"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Approval">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ApprovedBy" type="xs:string"/>
+              <xs:element name="ApprovedAt" type="xs:string"/>
+              <xs:element name="Version" type="xs:positiveInteger"/>
+              <xs:element name="DocumentHash" type="xs:string"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="schemaVersion" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

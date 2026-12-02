@@ -1,0 +1,5 @@
+﻿invoice_number,invoice_date,supplier,currency,line_no,item_name,unit,quantity,unit_price,line_amount,source_page,invoice_subtotal,invoice_discount,invoice_vat,invoice_vat_rate,invoice_charges,invoice_total,recalculated_total,verification_status,approved_by,approved_at
+HF-031,2026-12-02,Xəzər Sənaye Təchizatı MMC,AZN,1,Qoruyucu əlcək,cüt,12,4.50,54.00,1,134.10,0,24.14,18,0,158.24,158.24,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+HF-031,2026-12-02,Xəzər Sənaye Təchizatı MMC,AZN,2,Ölçü lenti,ədəd,3,8.20,24.60,1,134.10,0,24.14,18,0,158.24,158.24,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+HF-031,2026-12-02,Xəzər Sənaye Təchizatı MMC,AZN,3,İş eynəyi,ədəd,5,6.40,32.00,1,134.10,0,24.14,18,0,158.24,158.24,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+HF-031,2026-12-02,Xəzər Sənaye Təchizatı MMC,AZN,4,Siqnal lenti,rulon,2,11.75,23.50,1,134.10,0,24.14,18,0,158.24,158.24,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00

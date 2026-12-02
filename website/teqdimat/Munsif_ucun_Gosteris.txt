@@ -1,0 +1,51 @@
+FAKTURA — MÜNSİFLƏR ÜÇÜN QISA TƏQDİMAT
+
+30 SANİYƏLİK GİRİŞ
+“Faktura hesab-fakturanı sadəcə PDF-dən Excel-ə köçürmür. O, fakturanı oxuyur, hər məhsulun hesabını yenidən yoxlayır və uyğunsuzluq varsa, səhv məbləğin təsdiqlənməsinə imkan vermir. Məqsədimiz satınalma və maliyyə əməkdaşının əl ilə məlumat köçürməsini azaltmaq və səhvi uçota düşməzdən əvvəl tapmaqdır.”
+
+CANLI DEMO — TƏXMİNƏN 2 DƏQİQƏ
+1. Sayt açılan kimi landing page göstər. Başlığı oxu: “Fakturanı yoxla. Səhvi vaxtında tut.” Bir cümlə ilə izah et: “Faktura PDF hesab-fakturanı cədvələ çevirir, hər sətrin hesabını yenidən yoxlayır və uyğunsuzluq varsa ixracı saxlayır.”
+2. Yuxarıdakı “İş sahəsi yarat” və “Daxil ol” seçimlərini göstər. De ki, hər istifadəçi öz lokal iş sahəsini yarada bilər. Sonra “Canlı demo ilə tanış ol” düyməsinə bas; bu düymə münsiflər üçün birbaşa demo profilinə daxil olur və HF-026 nümunəsini açır.
+3. Dashboard açıldıqda 3 addımlı prosesi göstər: PDF-ni əlavə et → məbləğləri tutuşdur → təsdiqlə və ixrac et. Fiko kiçik interfeys köməkçisidir; ayrıca generativ AI agenti deyil.
+4. HF-026-da birinci sətri göstər: “12 cüt × 4,50 AZN = 54,00 AZN. Amma fakturada 45,00 AZN yazılıb. Sistem 9,00 AZN fərqi tapdı.”
+5. Təsdiq düyməsinin bağlı olduğunu göstər: “Sistem bu fərqi görüb ixracı saxlayır. Bu, əsas təhlükəsizlik qaydasıdır.”
+6. Geri qayıt, HF-026-R1-i aç, bütün məbləğlərin uyğun olduğunu göstər. Təsdiqlə və Excel-i endir.
+7. Excel-də üç vərəqi göstər: ERP cədvəli, Yoxlama qeydi, Sətir yoxlaması. Sonra Fakturalar bölməsində tarixçə qeydinə və Hesabatlar bölməsində nəticə statistikasına bax.
+8. ST-020-ni aç və iki səhifədən 20 sətir çıxarıldığını, yekunun 720,70 AZN olduğunu göstər.
+9. Qeydiyyatın necə işlədiyini ayrıca soruşsalar, hesabdan çıx, “İş sahəsi yarat” formasını göstər. Demo vaxtını uzatmamaq üçün canlı ssenaridə qeydiyyat yox, demo girişindən istifadə et.
+
+4 QİYMƏTLƏNDİRMƏ MEYARI İLƏ ƏLAQƏ
+
+İNNOVATİVLİK — 25%
+“Faktura OCR və ya məlumat çıxarışında dayanmır. O, çıxarılan məlumatı yenidən hesablayır, sənədlə tutuşdurur və problemli nəticənin təsdiqini bloklayır. Fərq aşkar etmək və təsdiq qapısı ideyanın əsas yeniliyidir.”
+
+TƏTBİQ İMKANLARI — 25%
+“Bu axın satınalma, anbar və maliyyə şöbələrində istifadə oluna bilər. Hazır prototip mətnli PDF qəbul edir, bir və iki səhifəli sənədləri oxuyur, fərqli sütun düzülüşünü tanıyır və ERP üçün Excel/CSV yaradır. Birbaşa ERP inteqrasiyası növbəti inkişaf mərhələsidir.”
+
+TEXNİKİ ƏSASLANDIRMA — 25%
+“PDF mətnini pypdf çıxarır. Lokal oxuyucu TF-IDF və simvol qramlarından istifadə edərək başlıqları sütunlara uyğunlaşdırır. İstəyə görə Groq LLM strukturlaşdırılmış JSON çıxara bilər. Maliyyə yoxlaması Decimal ilə aparılır; ixracdan əvvəl server eyni yoxlamanı yenidən edir. LLM maliyyə hesabını özü uydurmur — hesab deterministik qaydalarla aparılır.”
+
+PRAKTİK DƏYƏR — 25%
+“Əməkdaş məhsulları yenidən yazmağa daha az vaxt sərf edir, riyazi səhv uçota düşməzdən əvvəl görünür və ixrac faylında həm ERP cədvəli, həm də yoxlama izi qalır. İnsan son təsdiqi verir.”
+
+MÜNSİLƏR SUAL VERƏNDƏ
+
+“Bu tam avtomatik mühasibat sistemidirmi?”
+“Xeyr. Bu, PDF-dən strukturlaşdırılmış məlumat çıxaran, hesablamanı yoxlayan və təsdiqlənmiş məlumatı ixrac edən prototipdir. Son təsdiq insandadır. Hazır versiya birbaşa ERP API-si ilə əlaqə yaratmır.”
+
+“Bütün PDF-ləri oxuyurmu?”
+“Hazırda mətn seçilə bilən PDF-ləri dəstəkləyir. Skan olunmuş PDF üçün OCR mərhələsi əlavə edilməlidir. Tanımadığı düzülüşdə məlumatı uydurmaq əvəzinə xəbərdarlıq verir.”
+
+“Niyə hər şeyi AI etmir?”
+“AI sənəddəki strukturu tanımağa kömək edir. Amma pul hesablaması və ixrac qərarı təkrarlana bilən, izah olunan qaydalarla aparılır. Maliyyə sahəsində bu bölgü daha etibarlıdır.”
+
+“İnternet kəsilsə işləyərmi?”
+“Bəli. Lokal rejim internet və API açarı tələb etmir. Groq rejimi isə alternativ bulud oxuma üsuludur.”
+
+BAĞLANIŞ
+“Faktura sənədi sadəcə oxumur — yoxlayır, fərqi göstərir və səhv nəticənin təsdiqlənməsinin qarşısını alır. Məqsədimiz məlumat köçürməsini yox, səhvin müəssisəyə çatmasını azaltmaqdır.”
+
+VACİB
+- Skan PDF, avtomatik OCR, birbaşa ERP inteqrasiyası və tam avtomatik mühasibat funksiyalarını hazır xüsusiyyət kimi təqdim etmə.
+- Groq API açarı və internet olmadan demo zamanı lokal rejimdə qal.
+- İlk nümunəni qəsdən göstər: uyğunsuzluğun bloklanması layihənin ən güclü canlı sübutudur.

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAKTURA VERIFY — Hesab-faktura emalı</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="FAKTURA VERIFY">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><path d="M9 7h10l5 5v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="#0B2545" stroke-width="2"/><path d="M12 18l3 3 6-6" fill="none" stroke="#0B2545" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>FAKTURA VERIFY</strong><small>AI Invoice Processing Agent</small></span>
+      </a>
+      <div class="chips" id="sysChips" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" aria-label="Göstəricilər">
+      <div class="kpi"><span class="kpi-label">Emal edilib</span><span class="kpi-value" id="kTotal">0</span></div>
+      <div class="kpi ok"><span class="kpi-label">Problem tapılmadı</span><span class="kpi-value" id="kOk">0</span></div>
+      <div class="kpi bad"><span class="kpi-label">Problemli</span><span class="kpi-value" id="kBad">0</span></div>
+      <div class="kpi warn"><span class="kpi-label">Yoxlama tələb edir</span><span class="kpi-value" id="kReview">0</span></div>
+    </section>
+
+    <section class="card" id="uploadCard">
+      <div class="card-head">
+        <h2>Hesab-faktura yükləyin</h2>
+        <p class="muted">PDF faylı yükləyin — agent sənədi oxuyacaq, məlumatları çıxaracaq, yoxlayacaq və ERP üçün Excel/CSV hazırlayacaq.</p>
+      </div>
+      <label class="dropzone" id="dropzone" tabindex="0">
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+        <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="dz-title">PDF faylını buraya sürükləyin</span>
+        <span class="dz-sub">və ya <u>kompüterdən seçin</u></span>
+        <span class="dz-limit" id="limits">Yalnız PDF</span>
+      </label>
+      <div class="samples" id="samplesBox" hidden>
+        <div class="samples-head">
+          <span>Demo üçün sintetik nümunələr <span class="tag">test məlumatı</span></span>
+          <button class="link" id="resetDemo" type="button">Demo məlumatlarını sıfırla</button>
+        </div>
+        <p class="muted small">Nümunələr də eyni real oxuma/OCR və yoxlama prosesindən keçir — nəticələr əvvəlcədən hazırlanmayıb. PDF-i endirib yükləmə sahəsinə də ata bilərsiniz.</p>
+        <div class="sample-list" id="sampleList"></div>
+      </div>
+    </section>
+
+    <section class="card" id="progressCard" hidden>
+      <div class="card-head row">
+        <h2>Emal statusu</h2>
+        <span class="muted small" id="progressFile"></span>
+      </div>
+      <ol class="stepper" id="stepper">
+        <li data-stage="uploaded"><span class="dot"></span><span>Yükləmə</span></li>
+        <li data-stage="extracting"><span class="dot"></span><span>PDF / OCR oxunması</span></li>
+        <li data-stage="structuring"><span class="dot"></span><span>Strukturlaşdırma</span></li>
+        <li data-stage="validating"><span class="dot"></span><span>Yoxlama</span></li>
+        <li data-stage="done"><span class="dot"></span><span>Nəticə</span></li>
+      </ol>
+      <div class="alert danger" id="errorBox" hidden role="alert"></div>
+    </section>
+
+    <section id="result" hidden>
+      <div class="status-banner" id="statusBanner">
+        <div>
+          <div class="status-title" id="statusTitle"></div>
+          <div class="status-msg" id="statusMsg"></div>
+          <div class="status-meta" id="statusMeta"></div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" id="btnXlsx" href="#" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Excel yüklə</a>
+          <a class="btn" id="btnCsv" href="#" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>CSV yüklə (ERP)</a>
+          <button class="btn ghost" id="btnNew" type="button">+ Yeni hesab-faktura</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-head"><h2>Hesab-faktura məlumatları</h2></div>
+          <dl class="fields" id="fields"></dl>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>ƏDV və yekun məbləğ</h2></div>
+          <table class="mini" id="vatTable"><thead><tr><th>ƏDV dərəcəsi</th><th class="num">Baza</th><th class="num">ƏDV</th></tr></thead><tbody></tbody></table>
+          <dl class="totals" id="totals"></dl>
+          <div class="extraction" id="extractionInfo"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head row"><h2>Məhsul sətirləri</h2><span class="muted small" id="linesCount"></span></div>
+        <div class="table-scroll">
+          <table class="lines" id="linesTable">
+            <thead><tr><th>№</th><th>Kod</th><th>Məhsul</th><th class="num">Miqdar</th><th>Vahid</th><th class="num">Qiymət</th><th class="num">Endirim</th><th class="num">ƏDV</th><th class="num">Məbləğ</th><th>Qeyd</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head row"><h2>Yoxlama nəticələri</h2><span class="muted small" id="checksSummary"></span></div>
+        <div id="issues"></div>
+        <div id="notChecked"></div>
+      </section>
+      <p class="notice" id="notice"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head row"><h2>Son emal edilənlər</h2><span class="muted small">Bu sessiyada</span></div>
+      <div class="table-scroll">
+        <table class="recent" id="recentTable">
+          <thead><tr><th>Fayl</th><th>Hesab-faktura №</th><th>Təchizatçı</th><th class="num">Məbləğ</th><th>Nəticə</th></tr></thead>
+          <tbody><tr class="empty"><td colspan="5">Hələ hesab-faktura emal edilməyib.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Sistem yalnız məlumatı çıxarır, yoxlayır və nəticə hazırlayır. Ödənişi təsdiqləmir və ERP-də mühasibat əməliyyatı aparmır — yekun qərar insana məxsusdur.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

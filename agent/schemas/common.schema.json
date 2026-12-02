@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.faktura-verify.example/v1/common.schema.json",
+  "title": "FAKTURA VERIFY shared definitions",
+  "description": "Shared building blocks for all FAKTURA VERIFY data contracts. Monetary amounts, quantities and rates are always decimal strings (never JSON numbers) so that no consumer (Python Decimal, .NET decimal) loses precision.",
+  "$defs": {
+    "DecimalString": {
+      "type": "string",
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "description": "Normalized decimal: optional minus, digits, optional dot and digits. No thousands separators, no currency symbols, no comma decimals."
+    },
+    "RateString": {
+      "type": "string",
+      "pattern": "^(0(\\.\\d+)?|1(\\.0+)?)$",
+      "description": "Tax rate as a fraction between 0 and 1, e.g. \"0.20\" for 20%."
+    },
+    "IsoDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "FieldStatus": {
+      "type": "string",
+      "enum": ["present", "missing", "unreadable", "ambiguous"],
+      "description": "present = read with a single clear value; missing = not on the document; unreadable = on the document but cannot be read; ambiguous = readable but more than one interpretation is possible."
+    },
+    "SourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id"],
+      "properties": {
+        "document_id": { "type": "string", "minLength": 1 },
+        "page": { "type": ["integer", "null"], "minimum": 1 },
+        "region": { "type": ["string", "null"], "description": "Free-text location hint, e.g. 'header, top right' or 'table row 3'." }
+      }
+    },
+    "Field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status"],
+      "properties": {
+        "value": { "type": ["string", "null"], "description": "Normalized value. Null unless status is present or ambiguous." },
+        "raw_text": { "type": ["string", "null"], "description": "Exactly what the document shows, before normalization. Preserved for traceability." },
+        "status": { "$ref": "#/$defs/FieldStatus" },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "source": { "anyOf": [{ "$ref": "#/$defs/SourceRef" }, { "type": "null" }] },
+        "notes": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "present" } } },
+          "then": { "properties": { "value": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["missing", "unreadable"] } } },
+          "then": { "properties": { "value": { "type": "null" } } }
+        }
+      ]
+    },
+    "MoneyField": {
+      "allOf": [
+        { "$ref": "#/$defs/Field" },
+        { "properties": { "value": { "anyOf": [{ "$ref": "#/$defs/DecimalString" }, { "type": "null" }] } } }
+      ]
+    },
+    "RateField": {
+      "allOf": [
+        { "$ref": "#/$defs/Field" },
+        { "properties": { "value": { "anyOf": [{ "$ref": "#/$defs/RateString" }, { "type": "null" }] } } }
+      ]
+    },
+    "DateField": {
+      "allOf": [
+        { "$ref": "#/$defs/Field" },
+        { "properties": { "value": { "anyOf": [{ "$ref": "#/$defs/IsoDate" }, { "type": "null" }] } } }
+      ]
+    },
+    "FindingCategory": {
+      "type": "string",
+      "enum": ["VERIFIED", "MISMATCH", "POTENTIAL_RISK", "MISSING_INFORMATION", "NEEDS_HUMAN_REVIEW"]
+    },
+    "Severity": {
+      "type": "string",
+      "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"],
+      "description": "How much it would matter if the finding is true. Independent of certainty."
+    },
+    "Certainty": {
+      "type": "string",
+      "enum": ["CONFIRMED", "PROBABLE", "POSSIBLE", "UNVERIFIED"],
+      "description": "How sure the system is that the finding is true. CONFIRMED is reserved for deterministic results (arithmetic, exact field comparison)."
+    },
+    "FindingType": {
+      "type": "string",
+      "enum": [
+        "arithmetic_error",
+        "rounding_difference",
+        "policy_violation",
+        "document_mismatch",
+        "data_quality",
+        "risk_indicator"
+      ],
+      "description": "Separates mathematical errors from policy violations, cross-document mismatches, data quality problems and risk indicators."
+    },
+    "Classification": {
+      "type": "string",
+      "enum": ["confirmed_error", "potential_risk", "unverified_suspicion", "information_gap"]
+    },
+    "FactCheckVerdict": {
+      "type": "string",
+      "enum": ["VERIFIED", "UNCLEAR", "WRONG", "NOT_CHECKED"]
+    },
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id", "field_path"],
+      "properties": {
+        "document_id": { "type": "string", "minLength": 1 },
+        "document_role": { "type": "string", "enum": ["invoice", "purchase_order", "history", "configuration"] },
+        "page": { "type": ["integer", "null"], "minimum": 1 },
+        "field_path": { "type": "string", "minLength": 1, "description": "Path inside the source document's JSON, e.g. 'totals.grand_total' or 'line_items[2].quantity'." },
+        "value_as_extracted": { "type": ["string", "null"] },
+        "raw_text": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "Calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "formula", "inputs", "computed"],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": ["multiply_subtract", "multiply", "sum", "subtract", "median_ratio", "sum_subtract", "direct"],
+          "description": "Machine-readable operation so any consumer can reproduce the result."
+        },
+        "formula": { "type": "string" },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              { "$ref": "#/$defs/DecimalString" },
+              { "type": "array", "items": { "$ref": "#/$defs/DecimalString" } }
+            ]
+          }
+        },
+        "computed": { "$ref": "#/$defs/DecimalString" },
+        "stated": { "anyOf": [{ "$ref": "#/$defs/DecimalString" }, { "type": "null" }] },
+        "difference": { "anyOf": [{ "$ref": "#/$defs/DecimalString" }, { "type": "null" }], "description": "stated minus computed" },
+        "tolerance": { "anyOf": [{ "$ref": "#/$defs/DecimalString" }, { "type": "null" }] },
+        "rounding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "decimal_places"],
+          "properties": {
+            "mode": { "type": "string", "enum": ["ROUND_HALF_UP", "ROUND_HALF_EVEN"] },
+            "decimal_places": { "type": "integer", "minimum": 0, "maximum": 8 }
+          }
+        }
+      }
+    }
+  }
+}

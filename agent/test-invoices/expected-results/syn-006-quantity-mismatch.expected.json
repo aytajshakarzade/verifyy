@@ -1,0 +1,14 @@
+{
+  "scenario": "syn-006-quantity-mismatch",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "PO_QTY_OVER",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "12 pipes invoiced vs 10 ordered. Invoice arithmetic is internally consistent.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

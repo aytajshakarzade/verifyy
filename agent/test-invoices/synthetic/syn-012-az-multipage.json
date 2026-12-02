@@ -1,0 +1,2841 @@
+{
+  "schema_version": "1.0",
+  "document_id": "SYN-012",
+  "source_documents": [
+    {
+      "document_id": "SYN-012",
+      "file_name": "syn-012.pdf",
+      "media_type": "application/pdf",
+      "page_count": 2,
+      "sha256": null
+    }
+  ],
+  "extraction": {
+    "method": "synthetic_fixture",
+    "extractor": "tools/build_synthetic_fixtures.py",
+    "extracted_at": null,
+    "overall_readability": "readable",
+    "language_hint": "az",
+    "notes": null
+  },
+  "context": {
+    "jurisdiction": "XX-TEST",
+    "jurisdiction_source": "job_input",
+    "purchase_order_document_id": null
+  },
+  "header": {
+    "invoice_number": {
+      "value": "HF-2026/0512",
+      "raw_text": "HF-2026/0512",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header, top right"
+      },
+      "notes": null
+    },
+    "invoice_date": {
+      "value": "2026-11-15",
+      "raw_text": "15.11.2026",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "due_date": {
+      "value": "2026-12-15",
+      "raw_text": "15.12.2026",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "currency": {
+      "value": "AZN",
+      "raw_text": "AZN",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "supplier_name": {
+      "value": "Sintetik Polad Təchizatı MMC",
+      "raw_text": "Sintetik Polad Təchizatı MMC",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header, top left"
+      },
+      "notes": null
+    },
+    "supplier_tax_id": {
+      "value": "TEST0000003",
+      "raw_text": "VÖEN: TEST0000003",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header, top left"
+      },
+      "notes": null
+    },
+    "supplier_bank_account": {
+      "value": "AZ00TEST00000000000000005555",
+      "raw_text": "AZ00 TEST 0000 0000 0000 0000 5555",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "footer"
+      },
+      "notes": null
+    },
+    "buyer_name": {
+      "value": "Example Industrial Plant JSC",
+      "raw_text": "Example Industrial Plant JSC",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header, buyer block"
+      },
+      "notes": null
+    },
+    "buyer_tax_id": {
+      "value": "TEST0000999",
+      "raw_text": "TEST0000999",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header, buyer block"
+      },
+      "notes": null
+    },
+    "po_reference": {
+      "value": "PO-8001",
+      "raw_text": "PO-8001",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    }
+  },
+  "line_items": [
+    {
+      "line_no": 1,
+      "item_code": {
+        "value": "PL-001",
+        "raw_text": "PL-001",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Polad boru DN25",
+        "raw_text": "Polad boru DN25",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "12",
+        "raw_text": "12",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "16.70",
+        "raw_text": "16,70",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "200.40",
+        "raw_text": "200,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 2,
+      "item_code": {
+        "value": "PL-002",
+        "raw_text": "PL-002",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Polad boru DN32",
+        "raw_text": "Polad boru DN32",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "19",
+        "raw_text": "19",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "30.40",
+        "raw_text": "30,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "577.60",
+        "raw_text": "577,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 3,
+      "item_code": {
+        "value": "PL-003",
+        "raw_text": "PL-003",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Polad boru DN40",
+        "raw_text": "Polad boru DN40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "26",
+        "raw_text": "26",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "44.10",
+        "raw_text": "44,10",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1146.60",
+        "raw_text": "1 146,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 4,
+      "item_code": {
+        "value": "PL-004",
+        "raw_text": "PL-004",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 4"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Flans DN50",
+        "raw_text": "Flans DN50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 4"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "33",
+        "raw_text": "33",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 4"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 4"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "57.80",
+        "raw_text": "57,80",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 4"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 4"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1907.40",
+        "raw_text": "1 907,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 4"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 4"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 5,
+      "item_code": {
+        "value": "PL-005",
+        "raw_text": "PL-005",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 5"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Dirsək 90° DN50",
+        "raw_text": "Dirsək 90° DN50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 5"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "40",
+        "raw_text": "40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 5"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 5"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "71.50",
+        "raw_text": "71,50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 5"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 5"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "2717.00",
+        "raw_text": "2 717,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 5"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "143.00",
+        "raw_text": "143,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 5"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 6,
+      "item_code": {
+        "value": "PL-006",
+        "raw_text": "PL-006",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 6"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Qaynaq elektrodu 4 mm",
+        "raw_text": "Qaynaq elektrodu 4 mm",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 6"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "7",
+        "raw_text": "7",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 6"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "qutu",
+        "raw_text": "qutu",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 6"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "85.20",
+        "raw_text": "85,20",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 6"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 6"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "596.40",
+        "raw_text": "596,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 6"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 6"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 7,
+      "item_code": {
+        "value": "PL-007",
+        "raw_text": "PL-007",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 7"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Boya, antikorroziya",
+        "raw_text": "Boya, antikorroziya",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 7"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "14",
+        "raw_text": "14",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 7"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "litr",
+        "raw_text": "litr",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 7"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "8.90",
+        "raw_text": "8,90",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 7"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 7"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "124.60",
+        "raw_text": "124,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 7"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 7"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 8,
+      "item_code": {
+        "value": "PL-008",
+        "raw_text": "PL-008",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 8"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Bolt M12x60",
+        "raw_text": "Bolt M12x60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 8"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "21",
+        "raw_text": "21",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 8"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 8"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "22.60",
+        "raw_text": "22,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 8"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 8"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "474.60",
+        "raw_text": "474,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 8"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 8"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 9,
+      "item_code": {
+        "value": "PL-009",
+        "raw_text": "PL-009",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 9"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Qayka M12",
+        "raw_text": "Qayka M12",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 9"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "28",
+        "raw_text": "28",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 9"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 9"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "36.30",
+        "raw_text": "36,30",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 9"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 9"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1016.40",
+        "raw_text": "1 016,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 9"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 9"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 10,
+      "item_code": {
+        "value": "PL-010",
+        "raw_text": "PL-010",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 10"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Şayba M12",
+        "raw_text": "Şayba M12",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 10"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "35",
+        "raw_text": "35",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 10"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 10"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "50.00",
+        "raw_text": "50,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 10"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 10"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1662.50",
+        "raw_text": "1 662,50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 10"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "87.50",
+        "raw_text": "87,50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 10"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 11,
+      "item_code": {
+        "value": "PL-011",
+        "raw_text": "PL-011",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 11"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Kəsici disk 230 mm",
+        "raw_text": "Kəsici disk 230 mm",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 11"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "42",
+        "raw_text": "42",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 11"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 11"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "63.70",
+        "raw_text": "63,70",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 11"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 11"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "2675.40",
+        "raw_text": "2 675,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 11"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 11"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 12,
+      "item_code": {
+        "value": "PL-012",
+        "raw_text": "PL-012",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 12"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Cilalama diski 125 mm",
+        "raw_text": "Cilalama diski 125 mm",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 12"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "9",
+        "raw_text": "9",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 12"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 12"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "77.40",
+        "raw_text": "77,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 12"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 12"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "696.60",
+        "raw_text": "696,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 12"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 12"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 13,
+      "item_code": {
+        "value": "PL-013",
+        "raw_text": "PL-013",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 13"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "İş əlcəyi",
+        "raw_text": "İş əlcəyi",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 13"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "16",
+        "raw_text": "16",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 13"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "cüt",
+        "raw_text": "cüt",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 13"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "91.10",
+        "raw_text": "91,10",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 13"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 13"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1457.60",
+        "raw_text": "1 457,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 13"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 13"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 14,
+      "item_code": {
+        "value": "PL-014",
+        "raw_text": "PL-014",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 14"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Qoruyucu eynək",
+        "raw_text": "Qoruyucu eynək",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 14"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "23",
+        "raw_text": "23",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 14"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 14"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "14.80",
+        "raw_text": "14,80",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 14"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 14"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "340.40",
+        "raw_text": "340,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 14"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 14"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 15,
+      "item_code": {
+        "value": "PL-015",
+        "raw_text": "PL-015",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 15"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Dəbilqə",
+        "raw_text": "Dəbilqə",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 15"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "30",
+        "raw_text": "30",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 15"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 15"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "28.50",
+        "raw_text": "28,50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 15"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 15"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "812.25",
+        "raw_text": "812,25",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 15"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "42.75",
+        "raw_text": "42,75",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 15"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 16,
+      "item_code": {
+        "value": "PL-016",
+        "raw_text": "PL-016",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 16"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Kabel VVG 3x2.5",
+        "raw_text": "Kabel VVG 3x2.5",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 16"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "37",
+        "raw_text": "37",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 16"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "metr",
+        "raw_text": "metr",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 16"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "42.20",
+        "raw_text": "42,20",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 16"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 16"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1561.40",
+        "raw_text": "1 561,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 16"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 16"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 17,
+      "item_code": {
+        "value": "PL-017",
+        "raw_text": "PL-017",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 17"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Kabel kanalı 40x25",
+        "raw_text": "Kabel kanalı 40x25",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 17"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "44",
+        "raw_text": "44",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 17"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "metr",
+        "raw_text": "metr",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 17"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "55.90",
+        "raw_text": "55,90",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 17"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 17"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "2459.60",
+        "raw_text": "2 459,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 17"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 17"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 18,
+      "item_code": {
+        "value": "PL-018",
+        "raw_text": "PL-018",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 18"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Avtomat açar 25A",
+        "raw_text": "Avtomat açar 25A",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 18"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "11",
+        "raw_text": "11",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 18"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 18"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "69.60",
+        "raw_text": "69,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 18"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 18"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "765.60",
+        "raw_text": "765,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 18"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 18"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 19,
+      "item_code": {
+        "value": "PL-019",
+        "raw_text": "PL-019",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 19"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Rozetka sənaye",
+        "raw_text": "Rozetka sənaye",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 19"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "18",
+        "raw_text": "18",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 19"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 19"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "83.30",
+        "raw_text": "83,30",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 19"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 19"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1499.40",
+        "raw_text": "1 499,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 19"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 19"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 20,
+      "item_code": {
+        "value": "PL-020",
+        "raw_text": "PL-020",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 20"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "İzolyasiya lenti",
+        "raw_text": "İzolyasiya lenti",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 20"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "25",
+        "raw_text": "25",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 20"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 20"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "7.00",
+        "raw_text": "7,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 20"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 20"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "166.25",
+        "raw_text": "166,25",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 20"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "8.75",
+        "raw_text": "8,75",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 20"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 21,
+      "item_code": {
+        "value": "PL-021",
+        "raw_text": "PL-021",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 21"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Silikon germetik",
+        "raw_text": "Silikon germetik",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 21"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "32",
+        "raw_text": "32",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 21"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 21"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "20.70",
+        "raw_text": "20,70",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 21"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 21"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "662.40",
+        "raw_text": "662,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 21"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 21"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 22,
+      "item_code": {
+        "value": "PL-022",
+        "raw_text": "PL-022",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 22"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Montaj köpüyü",
+        "raw_text": "Montaj köpüyü",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 22"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "39",
+        "raw_text": "39",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 22"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 22"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "34.40",
+        "raw_text": "34,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 22"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 22"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1341.60",
+        "raw_text": "1 341,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 22"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 22"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 23,
+      "item_code": {
+        "value": "PL-023",
+        "raw_text": "PL-023",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 23"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Ankər bolt M10",
+        "raw_text": "Ankər bolt M10",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 23"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "6",
+        "raw_text": "6",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 23"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "ədəd",
+        "raw_text": "ədəd",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 23"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "48.10",
+        "raw_text": "48,10",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 23"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 23"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "288.60",
+        "raw_text": "288,60",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 23"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 23"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 24,
+      "item_code": {
+        "value": "PL-024",
+        "raw_text": "PL-024",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 24"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Profil 40x40",
+        "raw_text": "Profil 40x40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 24"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "13",
+        "raw_text": "13",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 24"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "metr",
+        "raw_text": "metr",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 24"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "61.80",
+        "raw_text": "61,80",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 24"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 24"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "803.40",
+        "raw_text": "803,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 24"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 24"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 25,
+      "item_code": {
+        "value": "PL-025",
+        "raw_text": "PL-025",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 25"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Polad təbəqə 2 mm",
+        "raw_text": "Polad təbəqə 2 mm",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 25"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "20",
+        "raw_text": "20",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 25"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "m2",
+        "raw_text": "m2",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 25"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "75.50",
+        "raw_text": "75,50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 25"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 25"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "1434.50",
+        "raw_text": "1 434,50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 25"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "75.50",
+        "raw_text": "75,50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 25"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 26,
+      "item_code": {
+        "value": "PL-026",
+        "raw_text": "PL-026",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 26"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Çatdırılma xidməti",
+        "raw_text": "Çatdırılma xidməti",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 26"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "27",
+        "raw_text": "27",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 26"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "xidmət",
+        "raw_text": "xidmət",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 26"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "89.20",
+        "raw_text": "89,20",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 26"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.00",
+        "raw_text": "0%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 26"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "2408.40",
+        "raw_text": "2 408,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 26"
+        },
+        "notes": null
+      },
+      "discount_amount": {
+        "value": "0.00",
+        "raw_text": "0,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-012",
+          "page": 1,
+          "region": "table row 26"
+        },
+        "notes": null
+      }
+    }
+  ],
+  "totals": {
+    "subtotal": {
+      "value": "29796.90",
+      "raw_text": "29 796,90",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    },
+    "vat_breakdown": [
+      {
+        "rate": {
+          "value": "0.20",
+          "raw_text": "20%",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-012",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        },
+        "base": {
+          "value": "27388.50",
+          "raw_text": "27 388,50",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-012",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        },
+        "vat": {
+          "value": "5477.70",
+          "raw_text": "5 477,70",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-012",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        }
+      },
+      {
+        "rate": {
+          "value": "0.00",
+          "raw_text": "0%",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-012",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        },
+        "base": {
+          "value": "2408.40",
+          "raw_text": "2 408,40",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-012",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        },
+        "vat": {
+          "value": "0.00",
+          "raw_text": "0,00",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-012",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        }
+      }
+    ],
+    "vat_total": {
+      "value": "5477.70",
+      "raw_text": "5 477,70",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    },
+    "grand_total": {
+      "value": "35274.60",
+      "raw_text": "35 274,60",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-012",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    }
+  },
+  "extraction_issues": []
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "document_id": "PO-7781-B",
+  "source_type": "synthetic_fixture",
+  "source_file": null,
+  "po_number": "PO-7781",
+  "order_date": "2026-11-01",
+  "supplier_name": "Synthetic Steel Supplies LLC",
+  "supplier_tax_id": "TEST0000001",
+  "currency": "AZN",
+  "lines": [
+    {
+      "line_no": 1,
+      "item_code": "SP-DN50",
+      "description": "Steel pipe DN50, 6 m",
+      "quantity": "10",
+      "unit": "pcs",
+      "unit_price": "45.50"
+    },
+    {
+      "line_no": 2,
+      "item_code": "WE-3MM",
+      "description": "Welding electrodes 3 mm, box",
+      "quantity": "3",
+      "unit": "box",
+      "unit_price": "12.75"
+    },
+    {
+      "line_no": 3,
+      "item_code": "SG-PAIR",
+      "description": "Safety gloves, pair",
+      "quantity": "20",
+      "unit": "pair",
+      "unit_price": "3.40"
+    }
+  ]
+}

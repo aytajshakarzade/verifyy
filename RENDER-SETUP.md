@@ -1,0 +1,7 @@
+# Render deployment — FAKTURA VERIFY
+
+Upload the contents of this directory to the repository root, not an enclosing folder. Keep existing Git history with a normal commit.
+
+For the existing Render web service: Settings → Runtime: Docker; Dockerfile path `./Dockerfile`; root directory blank; health check `/health`. If runtime cannot be changed, create a Docker web service from the repository. The Docker CMD uses Render's PORT automatically. Set `FV_ENV=production`, `FV_COOKIE_SECURE=1`, `FV_SECRET_KEY` (random stable secret), `FV_DATA_DIR=/data`, `FV_WORKER_THREADS=1`. `RENDER_EXTERNAL_URL` automatically sets the public URL; remove stale `FV_BASE_URL` or set it to the actual HTTPS URL. Remove any stale localhost FV_ALLOWED_HOSTS. Set `DATABASE_URL` to a PostgreSQL connection URL (postgres:// and postgresql:// are normalized for psycopg). Set `GROQ_API_KEY` only if AI chat is needed. No SMTP configuration is used. `render.yaml` is an optional Blueprint for a new service, not necessary for an existing service.
+
+Free web services have ephemeral local storage: PostgreSQL preserves database records, but local uploaded documents may be lost on restart or deploy. For durable documents use a paid persistent disk mounted at /data (ensure writable by UID 10001). SQLite without a persistent disk is suitable only for disposable demos. Email ownership is not verified; password reset by email is disabled; invitations use manually shared links. Do not use unverified-email accounts as proof of identity in production. Invoice validation remains enabled.

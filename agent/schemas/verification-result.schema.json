@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.faktura-verify.example/v1/verification-result.schema.json",
+  "title": "Verification result for one invoice",
+  "description": "Consolidated output for one invoice: every check performed (or not performed, with reason), every finding with evidence, fact-check verdicts and human review status. The agent never approves payment; authorization.payment_decision is always made by a human outside the agent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "result_id", "document_id", "invoice_number", "supplier", "verified_at",
+    "engine", "extracted_fields_ref", "checks", "findings", "confidence", "human_review",
+    "authorization", "overall_status", "fact_check_status", "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "result_id": { "type": "string" },
+    "document_id": { "type": "string" },
+    "related_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document_id", "role"],
+        "properties": {
+          "document_id": { "type": "string" },
+          "role": { "type": "string", "enum": ["purchase_order", "history", "delivery_note", "contract", "other"] }
+        }
+      }
+    },
+    "invoice_number": { "type": ["string", "null"] },
+    "supplier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "tax_id"],
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "tax_id": { "type": ["string", "null"] },
+        "bank_account_masked": { "type": ["string", "null"] }
+      }
+    },
+    "verified_at": { "type": "string", "format": "date-time" },
+    "as_of_date": { "$ref": "common.schema.json#/$defs/IsoDate" },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "config_fingerprint": { "type": ["string", "null"] }
+      }
+    },
+    "extracted_fields_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id"],
+      "properties": {
+        "document_id": { "type": "string" },
+        "path": { "type": ["string", "null"], "description": "Where the extracted invoice JSON is stored. The result references it instead of copying it." },
+        "sha256": { "type": ["string", "null"] }
+      }
+    },
+    "key_values": {
+      "type": "object",
+      "description": "Convenience copy of headline extracted values exactly as extracted (not corrected).",
+      "additionalProperties": { "type": ["string", "null"] }
+    },
+    "checks": { "type": "array", "items": { "$ref": "#/$defs/Check" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/Finding" } },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checks_performed", "checks_not_performed"],
+      "properties": {
+        "min_field_confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "checks_performed": { "type": "integer", "minimum": 0 },
+        "checks_not_performed": { "type": "integer", "minimum": 0 },
+        "uncertainty_notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "status", "reasons"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PENDING", "IN_REVIEW", "RESOLVED", "NOT_REQUIRED_BY_CHECKS"] },
+        "reasons": { "type": "array", "items": { "type": "string" } },
+        "reviewer": { "type": ["string", "null"] },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
+        "decision_notes": { "type": ["string", "null"] }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payment_decision", "agent_may_approve"],
+      "properties": {
+        "payment_decision": { "const": "REQUIRES_HUMAN_AUTHORIZATION" },
+        "agent_may_approve": { "const": false }
+      }
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["NO_ISSUES_FOUND", "ISSUES_FOUND", "NEEDS_HUMAN_REVIEW", "INCOMPLETE"],
+      "description": "NO_ISSUES_FOUND means the performed checks found nothing material. It is not a payment approval and not a statement that the invoice is legitimate."
+    },
+    "fact_check_status": { "type": "string", "enum": ["NOT_RUN", "COMPLETED", "COMPLETED_WITH_DISPUTES"] },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "Check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check_id", "rule_code", "agent", "description", "status", "result_category"],
+      "properties": {
+        "check_id": { "type": "string" },
+        "rule_code": { "type": "string" },
+        "agent": { "$ref": "#/$defs/AgentName" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["PASSED", "FAILED", "WARNING", "NOT_PERFORMED"] },
+        "result_category": { "$ref": "common.schema.json#/$defs/FindingCategory" },
+        "not_performed_reason": { "type": ["string", "null"] },
+        "calculation": { "$ref": "common.schema.json#/$defs/Calculation" },
+        "evidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Evidence" } },
+        "finding_ids": { "type": "array", "items": { "type": "string" } },
+        "fact_check": { "$ref": "#/$defs/FactCheck" }
+      }
+    },
+    "Finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id", "rule_code", "agent", "category", "severity", "certainty", "finding_type",
+        "classification", "title", "explanation", "evidence", "recommended_action", "fact_check"
+      ],
+      "properties": {
+        "finding_id": { "type": "string" },
+        "check_id": { "type": ["string", "null"] },
+        "rule_code": { "type": "string" },
+        "agent": { "$ref": "#/$defs/AgentName" },
+        "category": {
+          "type": "string",
+          "enum": ["MISMATCH", "POTENTIAL_RISK", "MISSING_INFORMATION", "NEEDS_HUMAN_REVIEW"]
+        },
+        "risk_category": {
+          "type": ["string", "null"],
+          "enum": ["DUPLICATE_INVOICE", "UNUSUAL_AMOUNT", "SUPPLIER_DETAILS_CHANGED", "DATE_ANOMALY", "QUANTITY_ANOMALY", null]
+        },
+        "severity": { "$ref": "common.schema.json#/$defs/Severity" },
+        "certainty": { "$ref": "common.schema.json#/$defs/Certainty" },
+        "finding_type": { "$ref": "common.schema.json#/$defs/FindingType" },
+        "classification": { "$ref": "common.schema.json#/$defs/Classification" },
+        "title": { "type": "string" },
+        "explanation": { "type": "string" },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/Evidence" } },
+        "calculation": { "$ref": "common.schema.json#/$defs/Calculation" },
+        "recommended_action": { "type": "string" },
+        "fact_check": { "$ref": "#/$defs/FactCheck" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "category": { "const": "POTENTIAL_RISK" } } },
+          "then": { "properties": { "certainty": { "not": { "const": "CONFIRMED" } } } }
+        },
+        {
+          "if": { "properties": { "classification": { "const": "confirmed_error" } } },
+          "then": { "properties": { "certainty": { "const": "CONFIRMED" } } }
+        }
+      ]
+    },
+    "FactCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict"],
+      "properties": {
+        "verdict": { "$ref": "common.schema.json#/$defs/FactCheckVerdict" },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "checked_by": { "type": ["string", "null"] }
+      }
+    },
+    "AgentName": {
+      "type": "string",
+      "enum": ["invoice-reader", "financial-validator", "document-comparator", "risk-analyzer", "financial-reporter", "fact-checker", "orchestrator"]
+    }
+  }
+}

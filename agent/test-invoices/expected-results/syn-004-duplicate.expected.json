@@ -1,0 +1,14 @@
+{
+  "scenario": "syn-004-duplicate",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "RISK_DUPLICATE_EXACT",
+      "category": "POTENTIAL_RISK",
+      "severity": "HIGH"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Invoice number 'SSS 2026 0101' normalizes to the same number as SYN-001 in history; same supplier tax ID. Must be POTENTIAL_RISK with PROBABLE certainty, never a fraud claim.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

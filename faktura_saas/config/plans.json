@@ -1,0 +1,102 @@
+{
+  "_comment": "Plan limits are configuration. Prices are NOT stored here: set PLAN_PRICE_* and STRIPE_PRICE_* in .env.",
+  "order": [
+    "free",
+    "go",
+    "pro"
+  ],
+  "plans": {
+    "free": {
+      "name": "Free",
+      "invoice_ops_per_month": 10,
+      "users": 1,
+      "chat_messages_per_month": 10,
+      "history_days": 30,
+      "max_batch_files": 1,
+      "features": [
+        "excel_import",
+        "pdf_verify",
+        "basic_validation"
+      ],
+      "highlights": [
+        "Ayda 10 faktura əməliyyatı",
+        "1 istifadəçi",
+        "Əsas Excel və PDF imkanları",
+        "Əsas yoxlama",
+        "10 chatbot mesajı",
+        "30 günlük tarixçə"
+      ]
+    },
+    "go": {
+      "name": "Go",
+      "invoice_ops_per_month": 100,
+      "users": 3,
+      "chat_messages_per_month": 100,
+      "history_days": 90,
+      "max_batch_files": 1,
+      "features": [
+        "excel_import",
+        "pdf_verify",
+        "basic_validation",
+        "ocr",
+        "extended_agents",
+        "supplier_db",
+        "advanced_reports",
+        "po_compare"
+      ],
+      "highlights": [
+        "Ayda 100 faktura əməliyyatı",
+        "3 istifadəçi",
+        "OCR və geniş AI agentləri",
+        "Təchizatçı bazası",
+        "Ətraflı hesabatlar",
+        "PO müqayisəsi",
+        "100 chatbot mesajı",
+        "90 günlük tarixçə"
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "invoice_ops_per_month": 500,
+      "users": 10,
+      "chat_messages_per_month": 500,
+      "history_days": 365,
+      "max_batch_files": 150,
+      "features": [
+        "excel_import",
+        "pdf_verify",
+        "basic_validation",
+        "ocr",
+        "extended_agents",
+        "supplier_db",
+        "advanced_reports",
+        "po_compare",
+        "batch",
+        "risk_extended",
+        "erp_mapping",
+        "analytics"
+      ],
+      "highlights": [
+        "Ayda 500 faktura əməliyyatı",
+        "10 istifadəçi",
+        "Toplu emal",
+        "Geniş risk analizi",
+        "ERP mapping",
+        "Geniş analitika",
+        "500 chatbot mesajı",
+        "365 günlük tarixçə"
+      ]
+    }
+  },
+  "feature_labels": {
+    "ocr": "OCR (skan edilmiş PDF)",
+    "extended_agents": "Geniş AI agentləri",
+    "supplier_db": "Təchizatçı bazası",
+    "advanced_reports": "Ətraflı hesabatlar",
+    "po_compare": "PO müqayisəsi",
+    "batch": "Toplu emal",
+    "risk_extended": "Geniş risk analizi",
+    "erp_mapping": "ERP mapping (SAP / 1C / Custom)",
+    "analytics": "Geniş analitika"
+  }
+}

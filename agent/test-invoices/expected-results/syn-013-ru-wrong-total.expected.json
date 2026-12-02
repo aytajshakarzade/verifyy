@@ -1,0 +1,14 @@
+{
+  "scenario": "syn-013-ru-wrong-total",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "ARITH_GRAND_TOTAL",
+      "category": "MISMATCH",
+      "severity": "CRITICAL"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Russian labels, RUB. Net 780.00 + VAT 156.00 = 936.00 but 946.00 printed.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

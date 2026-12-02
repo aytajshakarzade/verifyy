@@ -1,0 +1,36 @@
+# FAKTURA VERIFY SaaS platform (faktura_saas) + deterministic engine (agent/faktura_core)
+
+# --- Web / API
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+httpx>=0.27
+
+# --- Database (PostgreSQL in production, SQLite for local single-user runs)
+SQLAlchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.1
+
+# --- Security
+argon2-cffi>=23.1
+
+# --- Engine + schema validation (agent/faktura_core)
+jsonschema>=4.18
+referencing>=0.30
+
+# --- PDF reading (text layer + page rendering for OCR)
+pdfplumber>=0.10
+pypdfium2>=4.20
+pillow>=10.0
+
+# --- OCR (Tesseract wrapper; the Tesseract program itself is installed separately, see SETUP.md)
+pytesseract>=0.3.10
+
+# --- Documents: Excel import/export, PDF invoices, XML schema validation
+openpyxl>=3.1
+reportlab>=4.0
+lxml>=5.0
+
+# --- Tests
+pytest>=7.4
+# Browser end-to-end tests (optional): pip install playwright && python -m playwright install chromium

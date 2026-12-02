@@ -1,0 +1,19 @@
+{
+  "scenario": "syn-005-supplier-mismatch",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "PO_SUPPLIER_TAX_ID_MISMATCH",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "PO_SUPPLIER_NAME_MISMATCH",
+      "category": "MISMATCH",
+      "severity": "MEDIUM"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Tax ID TEST0000002 vs PO TEST0000001; name variant. Supplier has no history, so supplier-consistency and unusual-amount checks are NOT_PERFORMED.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

@@ -1,0 +1,25 @@
+# Real documents and working files never go into version control
+inbox/*
+!inbox/README.md
+work/*
+!work/README.md
+reports/*
+!reports/README.md
+
+# Web app runtime data (uploaded temp files, demo history, purchase-order registry)
+data/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/

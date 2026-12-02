@@ -1,0 +1,14 @@
+{
+  "scenario": "syn-011-scanned-wrong-vat",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "VAT_AMOUNT",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Scanned copy of SYN-003. Fixture-level expectation equals SYN-003. When read through OCR, low-confidence fields may additionally become NEEDS_HUMAN_REVIEW; see tests/test_extraction.py for the OCR-specific assertions.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

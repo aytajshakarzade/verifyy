@@ -1,0 +1,8 @@
+{
+  "scenario": "syn-012-az-multipage",
+  "overall_status": "NO_ISSUES_FOUND",
+  "expected_findings": [],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Azerbaijani labels, 26 lines over 2 pages, line discounts, rates 20% and 0% (synthetic table). All arithmetic consistent. Supplier TEST0000003 has no history, so risk checks are NOT_PERFORMED; no PO supplied.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

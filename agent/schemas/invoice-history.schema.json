@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.faktura-verify.example/v1/invoice-history.schema.json",
+  "title": "Invoice history (metadata only)",
+  "description": "Minimal metadata about previously processed invoices, used for duplicate detection, supplier-consistency checks and unusual-amount checks. Contains NO document content and NO full bank account numbers: bank accounts are stored only as a one-way fingerprint and a masked suffix.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "records"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "history_id": { "type": "string", "description": "Identifier used as document_id in evidence references to this history." },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document_id", "supplier_tax_id", "supplier_name", "invoice_number", "invoice_date", "grand_total", "currency"],
+        "properties": {
+          "document_id": { "type": "string" },
+          "supplier_tax_id": { "type": "string" },
+          "supplier_name": { "type": "string" },
+          "invoice_number": { "type": "string" },
+          "invoice_date": { "$ref": "common.schema.json#/$defs/IsoDate" },
+          "grand_total": { "$ref": "common.schema.json#/$defs/DecimalString" },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "bank_account_fingerprint": { "type": ["string", "null"], "pattern": "^[a-f0-9]{16}$" },
+          "bank_account_masked": { "type": ["string", "null"] },
+          "review_outcome": { "type": ["string", "null"], "enum": ["paid", "rejected", "pending", "cancelled", null] }
+        }
+      }
+    }
+  }
+}

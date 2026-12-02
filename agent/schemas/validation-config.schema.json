@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.faktura-verify.example/v1/validation-config.schema.json",
+  "title": "Validation configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "rounding_mode", "rounding_tolerance", "currency_decimal_places", "duplicate_detection", "unusual_amount", "severity_overrides"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "rounding_mode": { "type": "string", "enum": ["ROUND_HALF_UP", "ROUND_HALF_EVEN"] },
+    "rounding_tolerance": { "$ref": "common.schema.json#/$defs/DecimalString" },
+    "currency_decimal_places": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Z]{3}$" },
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 4 }
+    },
+    "duplicate_detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["near_duplicate_window_days"],
+      "properties": { "near_duplicate_window_days": { "type": "integer", "minimum": 0 } }
+    },
+    "unusual_amount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_history", "factor"],
+      "properties": {
+        "min_history": { "type": "integer", "minimum": 1 },
+        "factor": { "$ref": "common.schema.json#/$defs/DecimalString" }
+      }
+    },
+    "severity_overrides": {
+      "type": "object",
+      "description": "rule_code -> severity. Applies to the main (non-rounding) severity of that rule.",
+      "additionalProperties": { "$ref": "common.schema.json#/$defs/Severity" }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "scenario": "syn-008-unreadable",
+  "overall_status": "NEEDS_HUMAN_REVIEW",
+  "expected_findings": [
+    {
+      "rule_code": "DOCUMENT_UNREADABLE",
+      "category": "NEEDS_HUMAN_REVIEW",
+      "severity": "HIGH"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "No values extracted; no checks performed; nothing guessed.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

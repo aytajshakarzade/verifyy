@@ -1,0 +1,4 @@
+﻿DocumentID,InvoiceNumber,InvoiceDate,DueDate,SupplierName,SupplierTaxID,BuyerName,BuyerTaxID,Currency,POReference,LineNo,ItemCode,Description,Quantity,Unit,UnitPrice,Discount,VATRate,LineNet,InvoiceSubtotal,InvoiceVATTotal,InvoiceGrandTotal,ValidationStatus,ReviewRequired,LineIssues,ExtractionStatus
+DEMO-SCANNED-OCR,SSS-2026-0103,,,Synthetic Steel Supplies LLC,,,,AZN,,1,,"Steel pipe DN50, 6 m",10,pcs,45.50,,0.20,455.00,574.00,103.32,677.32,ISSUES_FOUND,YES,,OK
+DEMO-SCANNED-OCR,SSS-2026-0103,,,Synthetic Steel Supplies LLC,,,,AZN,,2,,"Welding electrodes 3 mm, box",4,box,12.75,,0.20,51.00,574.00,103.32,677.32,ISSUES_FOUND,YES,,OK
+DEMO-SCANNED-OCR,SSS-2026-0103,,,Synthetic Steel Supplies LLC,,,,AZN,,3,,"Safety gloves, pair",20,pair,3.40,,0.20,68.00,574.00,103.32,677.32,ISSUES_FOUND,YES,,OK

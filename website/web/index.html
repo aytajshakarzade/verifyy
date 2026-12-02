@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="FAKTURA VERIFY hesab-fakturalarını oxuyur, maliyyə hesablamalarını yoxlayır, uyğunsuzluqları mənbə ilə göstərir və təsdiqlənmiş məlumatı ixraca hazırlayır.">
+  <title>FAKTURA VERIFY — Intelligent Invoice Verification</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23315f6b%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<section id="landingPage" class="landing-page">
+  <header class="marketing-header">
+    <a class="marketing-brand" href="#top" aria-label="Faktura ana səhifə">
+      <span class="marketing-mark">F<span>·</span></span><span>FAKTURA <b class="brand-verify-word">VERIFY</b></span>
+    </a>
+    <nav class="marketing-nav" aria-label="Sayt menyusu">
+      <a href="#features">Məhsul</a>
+      <a href="#how-it-works">İş prinsipi</a>
+      <a href="#roadmap">İnkişaf planı</a>
+    </nav>
+    <div class="marketing-actions">
+      <button id="landingThemeToggle" class="theme-toggle landing-theme-toggle" type="button" aria-label="Tünd rejimi aktiv et" title="Görünüşü dəyiş">☾</button>
+      <button id="landingLogin" class="marketing-login" data-auth="login" type="button">Daxil ol</button>
+      <button id="landingRegister" class="button button-primary marketing-cta" data-auth="register" type="button">İş sahəsi yarat <span>↗</span></button>
+    </div>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle" type="button" aria-label="Menyunu aç">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="landing-hero">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="hero-kicker-dot"></span> INTELLIGENT FINANCIAL DOCUMENT VERIFICATION</div>
+        <h1>Fakturanı oxu.<br><span>Hər rəqəmi yoxla.</span></h1>
+        <p class="hero-lede">FAKTURA VERIFY daxil olan hesab-fakturalarını strukturlaşdırır, məhsul sətirlərini və yekun məbləğləri yoxlayır, uyğunsuzluqları qərardan əvvəl göstərir. Səhvi uçota düşməzdən əvvəl tap. Təsdiq səlahiyyəti həmişə səndə qalır.</p>
+        <div class="hero-cta-row">
+          <button id="heroRegister" class="button button-primary hero-primary" data-auth="register" type="button">İş sahəsi yarat <span>↗</span></button>
+          <button id="heroDemo" class="button button-secondary hero-demo" type="button">Pulsuz hesab yarat</button>
+        </div>
+        <div class="hero-trust-row"><span><i>✓</i> PDF məlumatlarının çıxarılması</span><span><i>✓</i> Sətir-sətir maliyyə yoxlaması</span><span><i>✓</i> İnsan təsdiqi</span></div>
+        <div class="hero-social-proof"><div class="avatar-stack"><span>F</span><span>₼</span><span>✓</span></div><span><b>Sadəcə oxumaq deyil — yoxlamaq.</b><small>Maliyyə və mühasibat komandaları üçün.</small></span></div>
+      </div>
+      <div class="hero-visual" aria-label="Faktura proqramının nümunə yoxlama görünüşü">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="preview-window">
+          <div class="preview-window-top"><div class="preview-dots"><i></i><i></i><i></i></div><span>FAKTURA VERIFY · YOXLAMA NÜMUNƏSİ</span><b class="preview-live"><i></i> Demo ssenarisi</b></div>
+          <div class="preview-doc-head"><div><span class="mini-label">Hesab-faktura</span><h3>HF-026</h3><small>Qoruyucu əlcək · 1-ci sətir</small></div><span class="pdf-icon">PDF</span></div>
+          <div class="preview-table"><div class="preview-table-head"><span>Məhsul</span><span>Miqdar</span><span>Vahid qiyməti</span></div><div class="preview-table-row"><b>Qoruyucu əlcək</b><span>12 cüt</span><span>4,50 ₼</span></div></div>
+          <div class="preview-comparison"><div><small>PDF-də göstərilən</small><b class="wrong-amount">45,00 ₼</b></div><span class="compare-arrow">→</span><div><small>Sistemin hesabı</small><b class="right-amount">54,00 ₼</b></div></div>
+          <div class="preview-alert"><span class="alert-symbol">!</span><div><b>9,00 AZN fərq aşkarlandı</b><small>Fərq araşdırılana qədər təsdiq və ixrac bağlıdır.</small></div><span class="alert-status">Yoxlama</span></div>
+          <div class="preview-card-footer"><span><i class="footer-check">✓</i> Məbləğ yenidən hesablandı</span><span>01 / 03</span></div>
+        </div>
+        <div class="float-note note-top"><span class="float-note-icon note-purple">▤</span><span><b>PDF → cədvəl</b><small>Məhsul sətirləri çıxarıldı</small></span><i>✓</i></div>
+        <div class="float-note note-bottom"><span class="float-note-icon note-green">∑</span><span><b>Hesab yoxlandı</b><small>Hər sətir ayrıca hesablanır</small></span><i>✓</i></div>
+        
+      </div>
+    </section>
+
+    <section class="landing-proof-strip" aria-label="FAKTURA VERIFY funksiyaları">
+      <span>FAKTURA VERIFY</span><b><i>✓</i> PDF məlumatlarının çıxarılması</b><b><i>✓</i> Riyazi yoxlama</b><b><i>✓</i> Mənbə səhifəsinə istinad</b><b><i>✓</i> Excel / CSV ixracı</b>
+    </section>
+
+    <section id="features" class="landing-section feature-section">
+      <div class="section-intro"><span class="section-kicker">Məhsulun əsas imkanları</span><h2>Oxu. Yoxla.<br><em>Əsaslandır və təsdiqlə.</em></h2><p>İlk versiya hesab-faktura məlumatlarının çıxarılmasına, maliyyə hesablamalarının yoxlanmasına və təsdiqdən sonra ixraca fokuslanır.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-blue"><span class="feature-icon">▤</span><span class="feature-number">01 / OXU</span><h3>Fakturanı strukturlaşdır</h3><p>PDF-dən faktura nömrəsi, tarix, təchizatçı, valyuta, yekun və məhsul sətirləri çıxarılır.</p><span class="feature-link">Sənəd → Cədvəl</span></article>
+        <article class="feature-card feature-peach"><span class="feature-icon">∑</span><span class="feature-number">02 / YOXLА</span><h3>Rəqəmləri yoxla</h3><p>Miqdar × vahid qiyməti yenidən hesablanır; sətir məbləğləri və sənədin yekunu ilə fərqlər göstərilir.</p><span class="feature-link">Hesab → Müqayisə</span></article>
+        <article class="feature-card feature-mint"><span class="feature-icon">✓</span><span class="feature-number">03 / TƏSDİQ</span><h3>Tapıntını nəzərdən keçir və təsdiqlə</h3><p>Uyğunsuz sətirlər işarələnir, orijinal PDF açılır. Təsdiqdən sonra nəticə Excel və ya CSV kimi ixrac olunur.</p><span class="feature-link">İnsan təsdiqi → Excel / CSV</span></article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how-section">
+      <div class="how-inner"><div class="how-copy"><span class="section-kicker light-kicker">Yoxlama axını</span><h2>Hər faktura eyni aydın prosesdən keçir.</h2><p>Sistem rəqəmləri yoxlayır, insan isə mənbəyə baxaraq yekun qərarı verir.</p><button class="button button-light how-cta" data-auth="register" type="button">İndi başla <span>↗</span></button></div>
+        <div class="how-steps"><article><span>01</span><div><b>Fakturanı yüklə</b><small>Mətnli PDF seç.</small></div><i>↓</i></article><article><span>02</span><div><b>Nəticəni nəzərdən keçir</b><small>Oxunan məlumatı və hesab fərqlərini yoxla.</small></div><i>↓</i></article><article><span>03</span><div><b>Təsdiqlə və ixrac et</b><small>Uyğun nəticəni Excel və ya CSV kimi endir.</small></div><i>✓</i></article></div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="roadmap-section"><div class="roadmap-heading"><span class="section-kicker">Növbəti inkişaf mərhələsi</span><h2>Yoxlama sistemindən<br><em>maliyyə nəzarəti platformasına.</em></h2><p>Duplicate Guard bu versiyada aktivdir. Digər modullar inkişaf istiqamətləridir və hazırkı prototipdə aktiv funksiya kimi təqdim edilmir.</p></div><div class="roadmap-grid"><article class="roadmap-live"><span>01</span><h3>Duplicate Guard</h3><p>Eyni PDF, eyni təchizatçı + faktura nömrəsi və ya eyni təchizatçı + tarix + yekun üzrə iş sahəsinin jurnalında axtarır. Əvvəl təsdiqlənmiş sənəd təkrar gələndə təsdiq üçün əsaslandırma tələb olunur.</p><small>AKTİVDİR</small></article><article><span>02</span><h3>Supplier Price Intelligence</h3><p>Eyni təchizatçıdan alınmış əvvəlki fakturalarla qiymət dəyişikliklərini müqayisə etmək.</p><small>PLANLANIR</small></article><article><span>03</span><h3>3-Way Matching</h3><p>Satınalma sifarişi, mal qəbulu və fakturanı uyğunlaşdırmaq.</p><small>PLANLANIR</small></article><article><span>04</span><h3>ERP Connect</h3><p>Odoo və digər uçot sistemlərinə təsdiqlənmiş məlumat ötürmək.</p><small>PLANLANIR</small></article></div></section>
+
+    <section id="security" class="security-section">
+      <div class="security-illustration"><div class="shield-shape"><span>✓</span></div><span class="security-orbit orbit-a"></span><span class="security-orbit orbit-b"></span><div class="security-sticker">MƏLUMAT SƏNİNDİR</div></div>
+      <div class="security-copy"><span class="section-kicker">Məxfilik və qərarvermə</span><h2>Son qərar<br><em>insanın nəzarətindədir.</em></h2><p>Standart lokal emal rejimində PDF kompüterində emal olunur. Tarixçədə sənədin özü deyil, yoxlama üçün lazım olan məlumatlar saxlanılır. Mövcud yoxlama hesab-fakturanın riyazi uyğunluğunu qiymətləndirir; malın həqiqətən təhvil verildiyini və ya əməliyyatın qanuniliyini təsdiqləmir. Uyğunsuzluq saxtakarlıq hökmü deyil — araşdırma üçün siqnaldır.</p><div class="security-points"><span><i>✓</i> Lokal emal rejimi</span><span><i>✓</i> İxracdan əvvəl insan təsdiqi</span><span><i>✓</i> Sənəd fərqlərinin görünən izi</span></div></div>
+    </section>
+
+    <section class="final-cta-section"><div class="final-cta-card"><div><span class="section-kicker light-kicker">FAKTURA VERIFY</span><h2>İlk yoxlamanı başlat.</h2><p>Demo faktura ilə iş axınını sına və ya öz PDF sənədini əlavə et.</p></div><div class="final-cta-actions"><button class="button button-light" data-auth="register" type="button">İş sahəsi yarat <span>↗</span></button><button id="footerDemo" class="button button-ghost-light" type="button">Demo hesabını aç</button></div><span class="final-cta-mascot">•ᴗ•</span></div></section>
+  </main>
+  <footer class="marketing-footer"><a class="marketing-brand" href="#top"><span class="marketing-mark">F<span>·</span></span><span>FAKTURA <b class="brand-verify-word">VERIFY</b></span></a><span>© 2026 FAKTURA VERIFY · Financial Document Verification</span><span>PDF → YOXLAMA → İXRAC</span></footer>
+</section>
+
+<section id="authScreen" class="auth-screen" hidden>
+  <div class="auth-visual-panel">
+    <a class="marketing-brand auth-brand" href="#top"><span class="marketing-mark">F<span>·</span></span><span>FAKTURA <b class="brand-verify-word">VERIFY</b></span></a>
+    <div class="auth-visual-copy"><span class="section-kicker light-kicker">Sənəd nəzarətinin sadə yolu</span><h1>Rəqəmlər aydın olsun.<br><em>Qərar rahat verilsin.</em></h1><p>FAKTURA VERIFY iş sahənə daxil ol, sənədləri yoxla və təsdiqlədiyin nəticəni ixraca hazırla.</p></div>
+    <div class="auth-mini-preview"><div class="auth-mini-head"><span>YOXLAMA XÜLASƏSİ</span><b>HF-026</b></div><div class="auth-mini-row"><span>PDF-dəki məbləğ</span><b class="mini-wrong">45,00 ₼</b></div><div class="auth-mini-row"><span>Hesablanan məbləğ</span><b>54,00 ₼</b></div><div class="auth-mini-diff"><span>!</span><b>9,00 AZN fərq tapıldı</b></div></div>
+    <div class="auth-visual-footer"><span class="auth-check-mark">✓</span><span><b>FAKTURA VERIFY</b><small>Maliyyə yoxlaması üçün etibarlı iş axını.</small></span></div>
+    <div class="auth-decor auth-decor-one"></div><div class="auth-decor auth-decor-two"></div>
+  </div>
+  <div class="auth-form-panel">
+    <button id="backToLanding" class="auth-back" type="button">← Ana səhifəyə qayıt</button>
+    <div class="auth-form-wrap">
+      <div class="auth-mobile-brand"><span class="marketing-mark">F<span>·</span></span><b>FAKTURA <span class="brand-verify-word">VERIFY</span></b></div>
+      <div class="auth-heading"><span class="section-kicker" id="authEyebrow">YENİDƏN XOŞ GƏLDİN</span><h2 id="authTitle">İş sahənə daxil ol</h2><p id="authSubtitle">Davam etmək üçün hesab məlumatlarını daxil et.</p></div>
+      <div class="auth-tabs"><button id="authTabLogin" class="auth-tab active" type="button">Daxil ol</button><button id="authTabRegister" class="auth-tab" type="button">Qeydiyyat</button></div>
+      <div id="authMessage" class="auth-message" role="status" aria-live="polite" hidden></div>
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label for="loginEmail">E-poçt ünvanı</label><input id="loginEmail" name="email" type="email" placeholder="ad@sirket.az" autocomplete="username" required maxlength="254">
+        <div class="password-label-row"><label for="loginPassword">Şifrə</label></div><div class="password-field"><input id="loginPassword" name="password" type="password" placeholder="Şifrənizi daxil edin" autocomplete="current-password" required><button type="button" data-toggle-password="loginPassword" aria-label="Şifrəni göstər">Göstər</button></div>
+        <button id="loginSubmit" class="button button-primary auth-submit" type="submit">Daxil ol <span>↗</span></button>
+        <p class="auth-switch-copy">Hələ hesabın yoxdur? <button type="button" id="switchToRegister">Qeydiyyatdan keç</button></p>
+      </form>
+      <form id="registerForm" class="auth-form" hidden autocomplete="on">
+        <div class="auth-fields-two"><div><label for="registerName">Ad və soyad</label><input id="registerName" name="name" type="text" placeholder="Ad Soyad" autocomplete="name" required minlength="2" maxlength="80"></div><div><label for="registerCompany">Şirkət / iş sahəsi</label><input id="registerCompany" name="company" type="text" placeholder="Məsələn, Xəzər Sənaye" autocomplete="organization" required minlength="2" maxlength="80"></div></div>
+        <label for="registerEmail">E-poçt ünvanı</label><input id="registerEmail" name="email" type="email" placeholder="ad@sirket.az" autocomplete="email" required maxlength="254">
+        <label for="registerPassword">Şifrə</label><div class="password-field"><input id="registerPassword" name="password" type="password" placeholder="Ən azı 8 simvol" autocomplete="new-password" required minlength="8"><button type="button" data-toggle-password="registerPassword" aria-label="Şifrəni göstər">Göstər</button></div>
+        <label for="registerPasswordConfirm">Şifrəni təkrarla</label><div class="password-field"><input id="registerPasswordConfirm" name="passwordConfirm" type="password" placeholder="Şifrəni yenidən daxil et" autocomplete="new-password" required minlength="8"><button type="button" data-toggle-password="registerPasswordConfirm" aria-label="Şifrəni göstər">Göstər</button></div>
+        <p class="auth-terms-note">Hesab bu kompüterdə lokal saxlanılır. Bu hakaton versiyası bulud hesabı yaratmır və e-poçt təsdiqi göndərmir.</p>
+        <button id="registerSubmit" class="button button-primary auth-submit" type="submit">Hesab yarat <span>↗</span></button>
+        <p class="auth-switch-copy">Artıq hesabın var? <button type="button" id="switchToLogin">Daxil ol</button></p>
+      </form>
+      <div class="auth-divider"><span>və ya</span></div>
+      <button id="authDemo" class="demo-login-button" type="button"><span>✦</span><span><b>Yeni hesab yarat</b><small>Demo hesab yoxdur — öz iş sahənizi yaradın</small></span><i>↗</i></button>
+      <p class="auth-local-note"><span>✓</span> Lokal profil · PDF emalı sənin kompüterində</p>
+    </div>
+    <div class="auth-bottom-note">© 2026 Faktura · Sənəd nəzarəti platforması</div>
+  </div>
+</section>
+
+<div id="appShell" class="app-shell" hidden>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-sum" viewBox="0 0 24 24"><path d="M18 5H6l6 7-6 7h12"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
+</svg>
+<div class="fv" id="fvRoot">
+  <aside class="fv-side" id="sidebar" aria-label="Əsas naviqasiya">
+    <div class="fv-side-head">
+      <a class="fv-brand" href="#overview" data-page-link="overview" aria-label="FAKTURA VERIFY — İcmal"><span class="fv-logo" aria-hidden="true">F</span><span class="fv-brand-text"><b>FAKTURA VERIFY</b><small>Financial Control</small></span></a>
+      <button id="sidebarCollapse" class="fv-icon-btn fv-collapse tip-always" type="button" aria-label="Menyunu yığ" aria-expanded="true" data-tip="Menyunu genişləndir"><svg class="i i-sm"><use href="#i-collapse"/></svg></button>
+    </div>
+    <button id="workspaceInfo" class="fv-ws" type="button" aria-label="İş sahəsi məlumatları" data-tip="İş sahəsi"><span class="fv-ws-avatar" id="workspaceInitials">XS</span><span class="fv-ws-text"><b id="workspaceNameText">İş sahəm</b><small id="workspaceSubtitle">Lokal iş sahəsi</small></span><svg class="i i-sm"><use href="#i-chev"/></svg></button>
+    <nav aria-label="Bölmələr">
+      <div class="fv-nav-label" id="navWorkspaceLabel">İş sahəsi</div>
+      <div class="fv-nav-group" role="list" aria-labelledby="navWorkspaceLabel">
+        <button class="nav-item fv-nav active" data-page="overview" type="button" data-tip="İcmal"><svg class="i"><use href="#i-home"/></svg><span class="fv-nav-text">İcmal</span></button>
+        <button class="nav-item fv-nav" data-page="documents" type="button" data-tip="Fakturalar"><svg class="i"><use href="#i-files"/></svg><span class="fv-nav-text">Fakturalar</span><span class="fv-nav-count" id="navDocumentCount">0</span></button>
+        <button class="nav-item fv-nav" data-page="newCheck" type="button" data-tip="Yeni yoxlama"><svg class="i"><use href="#i-upload"/></svg><span class="fv-nav-text">Yeni yoxlama</span></button>
+        <button class="nav-item fv-nav" data-page="reports" type="button" data-tip="Hesabatlar"><svg class="i"><use href="#i-chart"/></svg><span class="fv-nav-text">Hesabatlar</span></button>
+      </div>
+      <div class="fv-nav-label" id="navManageLabel">İdarəetmə</div>
+      <div class="fv-nav-group" role="list" aria-labelledby="navManageLabel">
+        <button class="nav-item fv-nav" data-page="settings" type="button" data-tip="Tənzimləmələr"><svg class="i"><use href="#i-settings"/></svg><span class="fv-nav-text">Tənzimləmələr</span></button>
+        <button class="nav-item fv-nav" data-page="help" type="button" data-tip="Kömək mərkəzi"><svg class="i"><use href="#i-help"/></svg><span class="fv-nav-text">Kömək mərkəzi</span></button>
+      </div>
+    </nav>
+    <div class="fv-side-foot">
+      <div class="fv-local" title="PDF bu kompüterdə emal olunur"><span class="fv-dot" aria-hidden="true"></span><span id="sideModeText">Lokal emal aktivdir</span></div>
+      <div class="fv-user"><span class="fv-avatar" id="userAvatar" aria-hidden="true">F</span><span class="fv-user-text"><b id="sidebarUserName">İstifadəçi</b><small id="sidebarUserRole">Lokal profil</small></span><button id="profileButton" class="fv-icon-btn" type="button" aria-label="Profil məlumatları">⋯</button></div>
+    </div>
+  </aside>
+  <div class="fv-scrim" id="sideScrim" hidden></div>
+
+  <main class="fv-main" id="mainArea">
+    <header class="fv-top">
+      <button id="mobileNav" class="fv-icon-btn fv-mobile-only" type="button" aria-label="Menyunu aç" aria-controls="sidebar" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+      <nav class="fv-crumbs" aria-label="Yer"><span>İş sahəsi</span><span aria-hidden="true">/</span><b id="pageTitle">İcmal</b></nav>
+      <label class="fv-search"><svg class="i i-sm"><use href="#i-search"/></svg><span class="sr-only">Axtarış</span><input id="globalSearch" type="search" placeholder="Faktura nömrəsi və ya təchizatçı axtar…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div class="fv-top-actions">
+        <span class="fv-env" id="envLabel"><span class="fv-dot" aria-hidden="true"></span>Lokal</span>
+        <div class="fv-menu-wrap">
+          <button id="notifyButton" class="fv-icon-btn tip-below" type="button" aria-label="Diqqət tələb edən sənədlər" aria-haspopup="true" aria-expanded="false" aria-controls="notifyMenu" data-tip="Diqqət tələb edənlər"><svg class="i"><use href="#i-bell"/></svg><span id="notifyCount" class="fv-count" hidden>0</span></button>
+          <div id="notifyMenu" class="fv-menu" hidden><div class="fv-menu-head"><span>Diqqət tələb edənlər</span><span id="notifyTotal" class="fv-hint"></span></div><div id="notifyList" class="fv-menu-list"></div></div>
+        </div>
+        <button id="themeToggle" class="theme-toggle fv-icon-btn tip-below" type="button" aria-label="Tünd rejimi aktiv et" data-tip="Görünüşü dəyiş">☾</button>
+        <button id="headerNew" class="fv-btn fv-btn-primary" type="button"><svg class="i i-sm"><use href="#i-plus"/></svg><span class="lbl">Yeni yoxlama</span></button>
+      </div>
+    </header>
+
+    <div class="fv-content">
+      <div id="message" class="toast-message" role="status" aria-live="polite" hidden></div>
+
+      <section id="home">
+        <!-- ======================= OVERVIEW ======================= -->
+        <section id="overview" class="page-view fv-stack" aria-labelledby="overviewTitle">
+          <div class="fv-page-head">
+            <div><div class="fv-eyebrow" id="todayLabel">Bu gün</div><h1 id="overviewTitle">Salam, <span id="welcomeName">xoş gəlmisən</span></h1><p>Bu iş sahəsində emal olunan fakturaların vəziyyəti və diqqət tələb edən sənədlər.</p></div>
+            <div class="fv-page-actions"><button id="startDemo" class="fv-btn" type="button">Demo fakturanı aç</button><button id="overviewNew" class="fv-btn fv-btn-primary" type="button"><svg class="i i-sm"><use href="#i-upload"/></svg>PDF yüklə</button></div>
+          </div>
+          <section class="fv-kpis" aria-label="Əsas göstəricilər">
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Emal olunub</span><span class="fv-kpi-ico blue"><svg class="i i-sm"><use href="#i-files"/></svg></span></div><div class="fv-kpi-value" id="statTotal">0</div><div class="fv-kpi-foot" id="statTotalFoot">faktura</div></article>
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Təsdiqə hazır</span><span class="fv-kpi-ico ok"><svg class="i i-sm"><use href="#i-check"/></svg></span></div><div class="fv-kpi-value" id="statReady">0</div><div class="fv-kpi-foot" id="statApprovedFoot">0 təsdiqlənib</div></article>
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Yoxlama tələb edir</span><span class="fv-kpi-ico warn"><svg class="i i-sm"><use href="#i-review"/></svg></span></div><div class="fv-kpi-value" id="statReview">0</div><div class="fv-kpi-foot">insan yoxlaması</div></article>
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Uyğunsuzluq</span><span class="fv-kpi-ico bad"><svg class="i i-sm"><use href="#i-alert"/></svg></span></div><div class="fv-kpi-value" id="statIssues">0</div><div class="fv-kpi-foot" id="statDiscAmount">Cəmi fərq: —</div></article>
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Emal olunan məbləğ</span><span class="fv-kpi-ico"><svg class="i i-sm"><use href="#i-sum"/></svg></span></div><div class="fv-kpi-value small" id="statAmount">—</div><div class="fv-kpi-foot" id="statAmountFoot">sənəd yekunlarının cəmi</div></article>
+            <span id="statExported" hidden>0</span>
+          </section>
+          <div class="fv-grid-2">
+            <section class="fv-card" aria-labelledby="attnTitle"><div class="fv-card-head"><div><h2 id="attnTitle">Diqqət tələb edənlər</h2><p>Həll olunmamış uyğunsuzluqlar, mümkün təkrar fakturalar və insan yoxlaması gözləyən sənədlər.</p></div><span class="fv-badge" id="attnCount">0</span></div><ul id="attentionList" class="fv-attn"></ul></section>
+            <section class="fv-card" aria-labelledby="distTitle"><div class="fv-card-head"><div><h2 id="distTitle">Yoxlama nəticələri</h2><p>Jurnaldakı bütün sənədlər üzrə statuslar.</p></div></div><div class="fv-card-body" id="statusDist"></div></section>
+          </div>
+          <div class="fv-grid-3">
+            <section class="fv-card" aria-labelledby="trendTitle"><div class="fv-card-head"><div><h2 id="trendTitle">Emal dinamikası</h2><p>Son 14 gündə gündəlik emal olunan sənəd sayı.</p></div></div><div class="fv-card-body" id="chartTrend"></div></section>
+            <section class="fv-card" aria-labelledby="discTitle"><div class="fv-card-head"><div><h2 id="discTitle">Uyğunsuzluq dinamikası</h2><p>Son 14 gündə uyğunsuzluq tapılan sənəd sayı.</p></div></div><div class="fv-card-body" id="chartDisc"></div></section>
+            <section class="fv-card" aria-labelledby="monthTitle"><div class="fv-card-head"><div><h2 id="monthTitle">Aylıq emal olunan məbləğ</h2><p id="monthSub">Sənəd yekunları, əsas valyuta üzrə.</p></div></div><div class="fv-card-body" id="chartMonthly"></div></section>
+          </div>
+          <section class="fv-card" aria-labelledby="recentTitle"><div class="fv-card-head"><div><h2 id="recentTitle">Son fakturalar</h2><p>Bu iş sahəsində son emal olunan sənədlər.</p></div><button class="fv-btn fv-btn-sm" data-page="documents" type="button">Hamısına bax</button></div>
+            <div class="fv-table-wrap"><table class="fv-table"><thead><tr><th scope="col">Faktura</th><th scope="col">Təchizatçı</th><th scope="col">Tarix</th><th scope="col" class="r">Məbləğ</th><th scope="col">Status</th><th scope="col" class="r"><span class="sr-only">Əməliyyat</span></th></tr></thead><tbody id="overviewActivity"></tbody></table></div></section>
+          <section aria-labelledby="sampleTitle"><div class="fv-page-head" style="margin-bottom:12px"><div><h2 id="sampleTitle">Nümunə sənədlər</h2><p>Yoxlama məntiqini dörd uydurma faktura üzərində sına.</p></div></div>
+            <div class="fv-samples">
+              <button class="fv-sample" data-sample="01_yoxlama.pdf" type="button"><span class="fv-badge st-bad">Uyğunsuzluq</span><b>Sətir fərqi</b><small>HF-026 · 4 məhsul · 12 × 4,50 ≠ 45,00</small><span class="tabnum">Fərq 9,00 AZN</span></button>
+              <button class="fv-sample" data-sample="02_tesdiqli.pdf" type="button"><span class="fv-badge st-ok">Təsdiqə hazır</span><b>Düzəliş edilmiş faktura</b><small>HF-026-R1 · 4 məhsul</small><span class="tabnum">134,10 AZN</span></button>
+              <button class="fv-sample" data-sample="03_20_setir.pdf" type="button"><span class="fv-badge st-ok">Təsdiqə hazır</span><b>Çoxsəhifəli faktura</b><small>ST-020 · 2 səhifə · 20 məhsul</small><span class="tabnum">720,70 AZN</span></button>
+              <button class="fv-sample" data-sample="04_edv.pdf" type="button"><span class="fv-badge st-ok">Təsdiqə hazır</span><b>ƏDV-li faktura</b><small>HF-031 · 134,10 + ƏDV 24,14</small><span class="tabnum">158,24 AZN</span></button>
+            </div>
+          </section>
+        </section>
+
+        <!-- ======================= INVOICES ======================= -->
+        <section id="documents" class="page-view fv-stack" hidden aria-labelledby="docsTitle">
+          <div class="fv-page-head"><div><h1 id="docsTitle">Fakturalar</h1><p>Bu iş sahəsində emal olunmuş bütün sənədlər. Jurnal bu kompüterdə saxlanılır; PDF-in özü saxlanmır.</p></div>
+            <div class="fv-page-actions"><button id="exportRegister" class="fv-btn" type="button"><svg class="i i-sm"><use href="#i-download"/></svg>Siyahını CSV kimi endir</button><button class="fv-btn fv-btn-primary" data-page="newCheck" type="button"><svg class="i i-sm"><use href="#i-plus"/></svg>Yeni yoxlama</button></div></div>
+          <section class="fv-card">
+            <div class="fv-toolbar" role="search">
+              <label class="fv-field grow"><span class="fv-label">Axtarış</span><input id="documentSearch" class="fv-input" type="search" placeholder="Nömrə, təchizatçı və ya fayl adı" autocomplete="off"></label>
+              <label class="fv-field"><span class="fv-label">Yoxlama statusu</span><select id="statusFilter" class="fv-select"><option value="all">Hamısı</option><option value="DISCREPANCY">Uyğunsuzluq</option><option value="NEEDS_REVIEW">Yoxlama tələb olunur</option><option value="VERIFIED">Təsdiqə hazırdır</option></select></label>
+              <label class="fv-field"><span class="fv-label">Təsdiq</span><select id="approvalFilter" class="fv-select"><option value="all">Hamısı</option><option value="approved">Təsdiqlənib</option><option value="exported">İxrac edilib</option><option value="pending">Təsdiqlənməyib</option></select></label>
+              <label class="fv-field"><span class="fv-label">Tarixdən</span><input id="dateFrom" class="fv-input" type="date"></label>
+              <label class="fv-field"><span class="fv-label">Tarixədək</span><input id="dateTo" class="fv-input" type="date"></label>
+              <label class="fv-field"><span class="fv-label">Məbləğ, min</span><input id="amountMin" class="fv-input" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <label class="fv-field"><span class="fv-label">Məbləğ, maks</span><input id="amountMax" class="fv-input" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <button id="clearFilters" class="fv-btn fv-btn-ghost" type="button">Filtrləri sıfırla</button>
+            </div>
+            <div class="fv-table-wrap"><table class="fv-table" id="registerTable"><thead><tr>
+              <th scope="col"><button class="fv-sort" data-sort="number" type="button">Faktura</button></th>
+              <th scope="col"><button class="fv-sort" data-sort="supplier" type="button">Təchizatçı</button></th>
+              <th scope="col"><button class="fv-sort" data-sort="invoiceDate" type="button">Tarix</button></th>
+              <th scope="col" class="r"><button class="fv-sort" data-sort="amount" type="button">Məbləğ</button></th>
+              <th scope="col"><button class="fv-sort" data-sort="status" type="button">Yoxlama</button></th>
+              <th scope="col"><button class="fv-sort" data-sort="approval" type="button">Təsdiq</button></th>
+              <th scope="col"><button class="fv-sort" data-sort="updatedAt" type="button" aria-sort="descending">Son yenilənmə</button></th>
+              <th scope="col" class="r"><span class="sr-only">Əməliyyatlar</span></th></tr></thead><tbody id="historyRows"></tbody></table></div>
+            <div class="fv-card-foot"><span id="filterCount">0 sənəd</span><div class="fv-pager"><button id="pagePrev" class="fv-btn fv-btn-sm" type="button" aria-label="Əvvəlki səhifə">‹</button><span id="pageInfo">1 / 1</span><button id="pageNext" class="fv-btn fv-btn-sm" type="button" aria-label="Növbəti səhifə">›</button></div><button id="clearHistoryInline" class="fv-btn fv-btn-sm fv-btn-danger" type="button">Jurnalı sil</button></div>
+          </section>
+        </section>
+
+        <!-- ======================= NEW VERIFICATION ======================= -->
+        <section id="newCheck" class="page-view fv-stack" hidden aria-labelledby="newTitle">
+          <div class="fv-page-head"><div><h1 id="newTitle">Yeni yoxlama</h1><p>Mətn seçilə bilən PDF hesab-faktura yüklə. Sistem məlumatı çıxarır, məbləğləri yenidən hesablayır və nəticəni izah edir. Son qərar sənindir.</p></div></div>
+          <div class="fv-grid-2">
+            <section class="fv-card fv-card-pad" aria-labelledby="uploadTitle">
+              <h2 id="uploadTitle" class="sr-only">PDF yüklə</h2>
+              <button id="drop" class="fv-drop" type="button" aria-describedby="dropRules"><span class="fv-drop-ico"><svg class="i"><use href="#i-upload"/></svg></span><b>PDF faylını bura sürüşdür və ya seç</b><small id="dropRules">Yalnız PDF · maksimum 6 MB · 1–20 səhifə · mətn seçilə bilən sənəd</small><span class="fv-btn fv-btn-sm" aria-hidden="true">Kompüterdən seç</span></button>
+              <input type="file" id="upload" accept="application/pdf,.pdf" hidden>
+              <div id="fileCard" class="fv-file" hidden><span class="fv-file-ico">PDF</span><div style="flex:1;min-width:0"><b id="fileName">—</b><small id="fileMeta">—</small><div id="uploadBar" class="fv-progress" role="progressbar" aria-label="Yükləmə" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div></div>
+              <div id="uploadError" class="fv-alert bad" hidden role="alert" style="margin-top:12px"><svg class="i"><use href="#i-alert"/></svg><div style="flex:1"><b>Sənəd emal olunmadı</b><p id="uploadErrorText"></p></div><button id="retryUpload" class="fv-btn fv-btn-sm" type="button">Yenidən cəhd et</button></div>
+              <div class="mode-control" style="margin-top:16px"><label class="fv-field"><span class="fv-label">Emal üsulu</span><select id="mode" class="fv-select"><option value="local">AI agent ilə lokal emal</option></select></label><p id="modeNote" class="fv-hint" style="margin-top:6px">Sənəd bu kompüterdə emal olunur.</p></div>
+            </section>
+            <section class="fv-card" aria-labelledby="stepsTitle"><div class="fv-card-head"><div><h2 id="stepsTitle">Emal mərhələləri</h2><p>Hər mərhələ yalnız server cavab verdikdən sonra tamamlanmış kimi göstərilir.</p></div></div>
+              <div class="fv-card-body"><ol id="uploadSteps" class="fv-steps"></ol></div></section>
+          </div>
+          <section aria-labelledby="sampleTitle2"><div class="fv-page-head" style="margin-bottom:12px"><div><h2 id="sampleTitle2">Faylın yoxdur? Nümunə ilə sına</h2></div></div>
+            <div class="fv-samples">
+              <button class="fv-sample" data-sample="01_yoxlama.pdf" type="button"><span class="fv-badge st-bad">Uyğunsuzluq</span><b>Sətir fərqi</b><small>HF-026</small></button>
+              <button class="fv-sample" data-sample="02_tesdiqli.pdf" type="button"><span class="fv-badge st-ok">Təsdiqə hazır</span><b>Düzəliş edilmiş faktura</b><small>HF-026-R1</small></button>
+              <button class="fv-sample" data-sample="03_20_setir.pdf" type="button"><span class="fv-badge st-ok">Təsdiqə hazır</span><b>Çoxsəhifəli faktura</b><small>ST-020 · 2 səhifə</small></button>
+              <button class="fv-sample" data-sample="04_edv.pdf" type="button"><span class="fv-badge st-ok">Təsdiqə hazır</span><b>ƏDV-li faktura</b><small>HF-031 · 158,24 AZN</small></button>
+            </div></section>
+        </section>
+
+        <!-- ======================= REPORTS ======================= -->
+        <section id="reports" class="page-view fv-stack" hidden aria-labelledby="repTitle">
+          <div class="fv-page-head"><div><h1 id="repTitle">Hesabatlar</h1><p>Yalnız bu iş sahəsinin real yoxlama jurnalından hesablanır. Məlumat yoxdursa, qrafik göstərilmir.</p></div>
+            <div class="fv-page-actions"><button id="exportReport" class="fv-btn" type="button"><svg class="i i-sm"><use href="#i-download"/></svg>Hesabatı CSV kimi endir</button></div></div>
+          <section class="fv-card"><div class="fv-toolbar">
+            <label class="fv-field"><span class="fv-label">Dövr</span><select id="reportRange" class="fv-select"><option value="all">Bütün dövr</option><option value="7">Son 7 gün</option><option value="30">Son 30 gün</option><option value="90">Son 90 gün</option><option value="custom">Seçilmiş tarixlər</option></select></label>
+            <label class="fv-field"><span class="fv-label">Tarixdən</span><input id="reportFrom" class="fv-input" type="date"></label>
+            <label class="fv-field"><span class="fv-label">Tarixədək</span><input id="reportTo" class="fv-input" type="date"></label>
+            <p class="fv-hint" style="align-self:center" id="reportScope">Emal tarixinə görə.</p></div></section>
+          <section class="fv-kpis" aria-label="Hesabat göstəriciləri">
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Sənəd</span></div><div class="fv-kpi-value" id="reportTotal">0</div><div class="fv-kpi-foot">dövr ərzində</div></article>
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Uyğunsuzluq payı</span></div><div class="fv-kpi-value" id="reportRate">0%</div><div class="fv-kpi-foot" id="reportRateFoot">—</div></article>
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Təsdiqlənib</span></div><div class="fv-kpi-value" id="reportApproved">0</div><div class="fv-kpi-foot">server təsdiqi</div></article>
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>İxrac</span></div><div class="fv-kpi-value" id="reportExports">0</div><div class="fv-kpi-foot">Excel və CSV endirmələri</div></article>
+            <article class="fv-card fv-kpi"><div class="fv-kpi-top"><span>Məhsul sətri</span></div><div class="fv-kpi-value" id="reportLines">0</div><div class="fv-kpi-foot">emal olunub</div></article>
+          </section>
+          <div class="fv-grid-2">
+            <section class="fv-card"><div class="fv-card-head"><div><h2>Emal dinamikası</h2><p>Gündəlik sənəd sayı (dövr ərzində).</p></div></div><div class="fv-card-body" id="reportTrend"></div></section>
+            <section class="fv-card"><div class="fv-card-head"><div><h2>Status bölgüsü</h2><p>Dövr ərzindəki sənədlər.</p></div></div><div class="fv-card-body" id="reportBars"></div></section>
+          </div>
+          <section class="fv-card"><div class="fv-card-head"><div><h2>Uyğunsuzluqlar</h2><p>Riyazi fərq tapılan sənədlər və fərqin məbləği.</p></div></div><div class="fv-table-wrap"><table class="fv-table"><thead><tr><th scope="col">Faktura</th><th scope="col">Təchizatçı</th><th scope="col">Emal tarixi</th><th scope="col" class="r">Sənədin yekunu</th><th scope="col" class="r">Fərq</th></tr></thead><tbody id="discRows"></tbody></table></div></section>
+          <section class="fv-card"><div class="fv-card-head"><div><h2>Təchizatçılar üzrə</h2><p>Hər təchizatçının sənəd sayı, məbləği və yoxlama nəticələri.</p></div></div><div class="fv-table-wrap"><table class="fv-table"><thead><tr><th scope="col">Təchizatçı</th><th scope="col" class="r">Sənəd</th><th scope="col" class="r">Məbləğ</th><th scope="col" class="r">Uyğunsuzluq</th><th scope="col" class="r">Yoxlama tələb edir</th><th scope="col" class="r">Təsdiqlənib</th></tr></thead><tbody id="supplierRows"></tbody></table></div></section>
+        </section>
+
+        <!-- ======================= SETTINGS ======================= -->
+        <section id="settings" class="page-view" hidden aria-labelledby="setTitle">
+          <div class="fv-page-head"><div><h1 id="setTitle">Tənzimləmələr</h1><p>Hər parametr ya işləyir, ya da bu versiyada mövcud olmadığı açıq göstərilir.</p></div></div>
+          <div class="fv-settings">
+            <nav class="fv-subnav" aria-label="Tənzimləmə bölmələri"><a href="#set-workspace" class="active">İş sahəsi</a><a href="#set-profile">İstifadəçi profili</a><a href="#set-appearance">Görünüş</a><a href="#set-language">Dil</a><a href="#set-verify">Yoxlama</a><a href="#set-export">İxrac</a><a href="#set-privacy">Məxfilik və lokal emal</a><a href="#set-data">Məlumatların idarəsi</a></nav>
+            <div class="fv-stack">
+              <section class="fv-card fv-article" id="set-workspace"><div class="fv-card-head"><div><h2>İş sahəsi</h2><p>Jurnal, Duplicate Guard və hesabatlar bu iş sahəsinə bağlıdır.</p></div></div>
+                <div class="fv-setting"><div><b>İş sahəsinin adı</b><small>Qeydiyyat zamanı verilir.</small></div><div><input id="settingsWorkspace" class="fv-input" disabled value="—"><small class="fv-hint">Ad dəyişmək bu versiyada mövcud deyil.</small></div></div>
+                <div class="fv-setting"><div><b>Növ</b><small>Demo girişi müvəqqəti qum qutusudur və 24 saatdan sonra təmizlənir.</small></div><span class="fv-badge st-info" id="settingsWsType">—</span></div></section>
+              <section class="fv-card fv-article" id="set-profile"><div class="fv-card-head"><div><h2>İstifadəçi profili</h2><p>Hesab bu kompüterdə lokal saxlanılır.</p></div></div>
+                <div class="fv-card-body"><dl class="fv-kv"><dt>Ad</dt><dd id="settingsName">—</dd><dt>E-poçt</dt><dd id="settingsEmail">—</dd><dt>Rol</dt><dd id="settingsRole">—</dd></dl></div>
+                <div class="fv-setting"><div><b>Şifrəni dəyişmək</b><small>E-poçt təsdiqi və şifrə bərpası bu versiyada yoxdur.</small></div><span class="fv-badge st-pending">Mövcud deyil</span></div>
+                <div class="fv-setting"><div><b>Hesabdan çıx</b><small>Bu brauzerdəki sessiya bağlanır.</small></div><button id="settingsLogout" class="fv-btn fv-btn-danger" type="button"><svg class="i i-sm"><use href="#i-logout"/></svg>Hesabdan çıx</button></div></section>
+              <section class="fv-card fv-article" id="set-appearance"><div class="fv-card-head"><div><h2>Görünüş</h2></div></div>
+                <div class="fv-setting"><div><b>Rəng mövzusu</b><small>Seçim bu brauzerdə yadda saxlanılır.</small></div><select id="themeSelect" class="fv-select"><option value="light">Açıq</option><option value="dark">Tünd</option></select></div>
+                <div class="fv-setting"><div><b>Yığılmış yan menyu</b><small>Kiçik noutbuk ekranlarında daha çox yer saxlayır.</small></div><label class="fv-check"><input id="sidebarDefault" type="checkbox"> Yan menyunu yığılmış saxla</label></div></section>
+              <section class="fv-card fv-article" id="set-language"><div class="fv-card-head"><div><h2>Dil</h2></div></div>
+                <div class="fv-setting"><div><b>İnterfeys dili</b><small>Hazırkı versiya yalnız Azərbaycan dilindədir. İngilis və rus dilləri mövcud deyil.</small></div><select class="fv-select" disabled aria-label="İnterfeys dili"><option>Azərbaycan dili</option></select></div></section>
+              <section class="fv-card fv-article" id="set-verify"><div class="fv-card-head"><div><h2>Yoxlama</h2><p>Maliyyə qaydaları (Decimal, yuvarlaqlaşdırma, statuslar) dəyişdirilə bilməz — bu, nəticələrin etibarlılığı üçündür.</p></div></div>
+                <div class="fv-setting"><div><b>Standart oxuma üsulu</b><small>Yeni sənədlər lokal AI agent tərəfindən emal olunur.</small></div><select id="defaultMode" class="fv-select"><option value="local">AI agent ilə lokal emal</option></select></div>
+                <div class="fv-setting"><div><b>Pul hesablamaları</b><small>Decimal, iki rəqəm, ROUND_HALF_UP. Heç bir vergi dərəcəsi özbaşına tətbiq olunmur.</small></div><span class="fv-badge st-ok">Sabit qayda</span></div></section>
+              <section class="fv-card fv-article" id="set-export"><div class="fv-card-head"><div><h2>İxrac</h2></div></div>
+                <div class="fv-setting"><div><b>Əsas ixrac formatı</b><small>Təsdiq panelində əsas düymə kimi göstərilir.</small></div><select id="defaultExport" class="fv-select"><option value="xlsx">Excel (XLSX)</option><option value="csv">CSV</option></select></div>
+                <div class="fv-setting"><div><b>CSV formatı</b><small>UTF-8 (BOM), vergüllə ayrılmış, nöqtə onluq ayırıcı. Düstur inyeksiyası neytrallaşdırılır.</small></div><span class="fv-badge st-pending">Dəyişdirilə bilməz</span></div></section>
+              <section class="fv-card fv-article" id="set-privacy"><div class="fv-card-head"><div><h2>Məxfilik və lokal emal</h2></div></div>
+                <div class="fv-card-body"><dl class="fv-kv"><dt>PDF faylları</dt><dd>Diskə yazılmır; yalnız yaddaşda emal olunur.</dd><dt>Jurnal</dt><dd>data/accounts.sqlite3 — sahələr, nəticə, SHA-256 barmaq izi.</dd><dt>AI agent</dt><dd id="groqStatus">—</dd><dt>Server</dt><dd>Yalnız 127.0.0.1 (bu kompüter).</dd></dl></div></section>
+              <section class="fv-card fv-article" id="set-data"><div class="fv-card-head"><div><h2>Məlumatların idarəsi</h2></div></div>
+                <div class="fv-setting"><div><b>Jurnalı ixrac et</b><small>Bütün yoxlama qeydləri CSV kimi.</small></div><button id="exportJournal" class="fv-btn" type="button"><svg class="i i-sm"><use href="#i-download"/></svg>CSV endir</button></div>
+                <div class="fv-setting"><div><b>Jurnalı sil</b><small>Bu iş sahəsinin bütün qeydləri silinir. Duplicate Guard silinmiş qeydləri artıq görməyəcək.</small></div><button id="clearHistory" class="fv-btn fv-btn-danger" type="button">Jurnalı sil</button></div></section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================= HELP ======================= -->
+        <section id="help" class="page-view" hidden aria-labelledby="helpTitle">
+          <div class="fv-page-head"><div><h1 id="helpTitle">Kömək mərkəzi</h1><p>Maliyyə əməkdaşları üçün qısa və praktik bələdçi.</p></div></div>
+          <div class="fv-help">
+            <nav class="fv-subnav" aria-label="Mövzular"><a href="#h-start">Başlanğıc</a><a href="#h-upload">Fakturanı yükləmək</a><a href="#h-status">Nəticələri anlamaq</a><a href="#h-vat">ƏDV hesablaması</a><a href="#h-disc">Uyğunsuzluqla iş</a><a href="#h-dup">Təkrar faktura</a><a href="#h-approve">Təsdiq</a><a href="#h-export">Excel və CSV ixracı</a></nav>
+            <div class="fv-stack">
+              <article class="fv-card fv-article" id="h-start"><div class="fv-card-head"><h2>Başlanğıc</h2></div><div class="fv-card-body"><p>FAKTURA VERIFY hesab-fakturanı oxuyur, hər məhsul sətrini və yekunu yenidən hesablayır və nəticəni üç statusdan biri ilə izah edir. Sistem qərar vermir — o, qərarı əsaslandırılmış edir. Təsdiq həmişə əməkdaşın əlindədir.</p><ol><li><b>Yeni yoxlama</b> bölməsində PDF yüklə.</li><li>Yoxlama panelində nəticəni, maliyyə tutuşdurmasını və məhsul sətirlərini nəzərdən keçir.</li><li>Sənəd “Təsdiqə hazırdır” olduqda təsdiqlə və Excel və ya CSV endir.</li></ol></div></article>
+              <article class="fv-card fv-article" id="h-upload"><div class="fv-card-head"><h2>Fakturanı yükləmək</h2></div><div class="fv-card-body"><p>Mətn seçilə bilən PDF (maksimum 6 MB, 1–20 səhifə) qəbul olunur. Skan edilmiş şəkil-PDF üçün əvvəlcə OCR ilə mətnli PDF yaradılmalıdır. Lokal rejimdə sənəd kompüterdən çıxmır.</p><p>Yükləmə zamanı mərhələlər real vaxtda göstərilir: yükləmə faizi brauzerdən, digər mərhələlər isə yalnız server nəticəni qaytardıqdan sonra tamamlanır.</p></div></article>
+              <article class="fv-card fv-article" id="h-status"><div class="fv-card-head"><h2>Yoxlama nəticələrini anlamaq</h2></div><div class="fv-card-body"><p><span class="fv-badge st-ok">Təsdiqə hazırdır</span> — bütün məcburi sahələr oxunub, sətirlər və yekun zənciri uyğundur.</p><p><span class="fv-badge st-warn">Yoxlama tələb olunur</span> — nəsə çatışmır, oxunmayıb və ya qeyri-müəyyəndir. Sistem boşluğu uydurmur; sən orijinal PDF ilə tamamlayırsan.</p><p><span class="fv-badge st-bad">Uyğunsuzluq</span> — təsdiqlənmiş riyazi fərq var. Təsdiq bağlıdır.</p></div></article>
+              <article class="fv-card fv-article" id="h-vat"><div class="fv-card-head"><h2>ƏDV hesablamasını anlamaq</h2></div><div class="fv-card-body"><div class="fv-formula">  Ara cəm
+− Endirim
++ ƏDV
++ Əlavə xərclər
+= Yekun</div><p>Sənəd “o cümlədən ƏDV” və ya “ƏDV daxil” deyirsə, ƏDV qiymətə daxil sayılır və yekuna əlavə edilmir. ƏDV göstərilib, amma rejim yazılmayıbsa və yekun yalnız ƏDV-siz məbləğə bərabərdirsə, sistem “Yoxlama tələb olunur” verir — “ƏDV rejimi” sahəsində düzgün variantı seç.</p><p>ƏDV dərəcəsi yalnız yoxlama üçün istifadə olunur: ƏDV məbləği heç vaxt dərəcədən hesablanıb doldurulmur.</p></div></article>
+              <article class="fv-card fv-article" id="h-disc"><div class="fv-card-head"><h2>Uyğunsuzluqla iş</h2></div><div class="fv-card-body"><p>Fərqli sətir qırmızı xətt ilə işarələnir, “Fərq” sütununda məbləği görünür. Əgər PDF-in özündə səhv varsa, təchizatçıdan düzəliş edilmiş faktura tələb et. Əgər sistem dəyəri səhv oxuyubsa, xanaya klikləyib düzəlt — sənəd serverdə yenidən hesablanır və düzəlişin səbəbini yazmaq tələb olunur.</p></div></article>
+              <article class="fv-card fv-article" id="h-dup"><div class="fv-card-head"><h2>Təkrar faktura (Duplicate Guard)</h2></div><div class="fv-card-body"><p>Hər sənəd iş sahəsinin jurnalı ilə müqayisə olunur: eyni PDF faylı, eyni təchizatçı + faktura nömrəsi, və ya eyni təchizatçı + tarix + yekun. Əvvəlki sənəd artıq təsdiqlənib və ya ixrac edilibsə, təsdiq üçün “bu təkrar ödəniş deyil” qutusunu işarələməli və səbəb yazmalısan.</p></div></article>
+              <article class="fv-card fv-article" id="h-approve"><div class="fv-card-head"><h2>Sənədi təsdiqləmək</h2></div><div class="fv-card-body"><p>Təsdiq düyməsi yalnız server sənədi “Təsdiqə hazırdır” kimi təsdiqlədikdə aktiv olur. Təsdiq sənədin həmin versiyasına bağlanır: sonradan hər hansı xana dəyişsə, təsdiq avtomatik ləğv olunur və yenidən təsdiq tələb edilir. Təsdiqləyən istifadəçi və vaxt ixrac faylına yazılır.</p></div></article>
+              <article class="fv-card fv-article" id="h-export"><div class="fv-card-head"><h2>Excel və CSV ixracı</h2></div><div class="fv-card-body"><p><b>Excel</b> üç vərəqdən ibarətdir: <i>ERP</i> (idxal üçün sətirlər), <i>Yoxlama</i> (ilkin və təsdiqlənən dəyərlər, operator qeydi) və <i>Sətir yoxlaması</i> (tutuşdurma addımları və sətir hesabları).</p><p><b>CSV</b> hər sətirdə ara cəm, endirim, ƏDV, yekun, status, təsdiqləyən və vaxtı daşıyır — ERP-yə birbaşa idxal üçün.</p></div></article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================= REVIEW WORKSPACE ======================= -->
+      <section id="review" class="review-view" hidden aria-labelledby="docTitle">
+        <button id="back" class="fv-back" type="button"><svg class="i i-sm"><use href="#i-back"/></svg>Fakturalara qayıt</button>
+        <header class="fv-review-head">
+          <div><div class="fv-review-title"><h1 id="docTitle">Faktura</h1><span id="reviewStatus" class="fv-badge st-pending">Yoxlanılır</span></div>
+            <div class="fv-review-meta"><span>Təchizatçı: <b id="hdrSupplier">—</b></span><span>Tarix: <b id="hdrDate">—</b></span><span id="docSub" class="review-subtitle"></span></div></div>
+          <div class="fv-page-actions" style="align-items:center"><span id="recheckState" class="recheck-state" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span> Yenidən hesablanır…</span><span class="fv-env"><span class="fv-dot" aria-hidden="true"></span><span id="modeLabel">Lokal emal</span></span><button id="sourceBtn" class="fv-btn" type="button"><svg class="i i-sm"><use href="#i-ext"/></svg>Orijinal PDF</button></div>
+        </header>
+        <section class="fv-card fv-summary" aria-label="Yoxlamanın xülasəsi">
+          <div><span>Yoxlama nəticəsi</span><b id="kStatus" class="status-text">—</b></div>
+          <div><span>Məhsul sətri</span><b id="kRows">—</b></div>
+          <div><span>Sənədin yekunu</span><b id="kTotal">—</b></div>
+          <div><span>Yenidən hesablanan yekun</span><b id="kCalc">—</b></div>
+          <div><span>Fərq</span><b id="kDiff">—</b></div>
+        </section>
+        <div class="fv-review-grid">
+          <div class="fv-review-main">
+            <div id="agentStatus" hidden></div><span id="agentCount" hidden></span>
+            <div id="verdict" class="verdict-banner" aria-live="polite"></div>
+            <section id="duplicateBox" class="fv-card duplicate-box" hidden aria-labelledby="duplicateTitle">
+              <div class="duplicate-head"><span class="duplicate-icon" aria-hidden="true"><svg class="i"><use href="#i-copy"/></svg></span><div><span class="fv-eyebrow">Duplicate Guard</span><h2 id="duplicateTitle">Bu faktura əvvəl görünüb</h2><p id="duplicateText"></p></div></div>
+              <div class="fv-dup-table fv-table-wrap"><table class="fv-table"><thead><tr><th scope="col">Faktura</th><th scope="col">Təchizatçı</th><th scope="col">Tarix</th><th scope="col" class="r">Məbləğ</th><th scope="col">Əvvəlki emal</th><th scope="col">Uyğunluq</th></tr></thead><tbody id="duplicateList"></tbody></table></div>
+              <label id="duplicateAckRow" class="duplicate-ack" hidden><input id="dupAck" type="checkbox"> <span>Yoxladım: bu təkrar ödəniş deyil. Səbəbi təsdiq panelində yazacağam.</span></label>
+            </section>
+            <section class="fv-card" aria-labelledby="metaTitle"><div class="fv-card-head"><div><h2 id="metaTitle">Sənəd məlumatları</h2><p>PDF-dən oxunan sahələr. Boş sahə oxunmayıb deməkdir.</p></div></div><div class="fv-card-body"><div id="meta" class="metagrid"></div></div></section>
+            <section class="fv-card" aria-labelledby="financeTitle">
+              <div class="fv-card-head"><div><h2 id="financeTitle">Maliyyə tutuşdurması</h2><p>Ara cəm − Endirim + ƏDV + Əlavə xərclər = Yekun. Sənəddəki və yenidən hesablanan dəyərlər yan-yana.</p></div></div>
+              <div class="fv-recon">
+                <div class="fv-recon-left"><div id="financeFigures" class="fv-table-wrap"></div><ol id="reconSteps" class="recon-steps"></ol></div>
+                <div class="fv-recon-right"><div class="fv-eyebrow" style="margin-bottom:10px">Sənəddəki yekun hissəsi · redaktə oluna bilər</div><div id="summaryFields" class="summary-fields"></div>
+                  <div id="adjustmentBox" class="adjustment-box" hidden><b>Təsnif edilməmiş yekun sətirləri</b><small>Bu sətirlərin mənasını seç ki, yekun tutuşdurması tamamlansın.</small><div id="adjustmentRows"></div></div></div>
+              </div>
+            </section>
+            <section class="fv-card" aria-labelledby="rowsTitle">
+              <div class="fv-card-head"><div><h2 id="rowsTitle">Məhsul sətirləri</h2><p>Xanaya klikləyib və ya Enter basıb düzəliş et. ↑ ↓ ilə sətirlər arasında keç.</p></div>
+                <div class="fv-legend-inline fv-hint" aria-hidden="true"><span><i style="background:var(--bad)"></i>Fərq</span><span><i style="background:var(--warn)"></i>Yoxla</span><span><i style="border:1.5px dashed var(--warn)"></i>Oxunmadı</span></div></div>
+              <div class="fv-table-wrap invoice-table-wrap" tabindex="0" aria-label="Məhsul sətirləri cədvəli, üfüqi sürüşdürmək olar"><table class="fv-table invoice-table"><caption class="sr-only">Məhsul sətirləri: PDF-dən oxunan və yenidən hesablanan məbləğlər</caption><thead><tr><th scope="col">№</th><th scope="col">Məhsulun adı</th><th scope="col">Vahid</th><th scope="col" class="r">Miqdar</th><th scope="col" class="r">Vahid qiyməti</th><th scope="col" class="r">PDF-dəki məbləğ</th><th scope="col" class="r">Hesablanan</th><th scope="col" class="r">Fərq</th><th scope="col">Səh.</th></tr></thead><tbody id="rows"></tbody></table></div>
+              <div class="table-footnote"><svg class="i i-sm"><use href="#i-help"/></svg> Dəyərlər PDF-də yazıldığı kimi göstərilir. Oxunmayan sahə “Oxunmadı” yazısı ilə işarələnir — sistem heç nəyi uydurmur.</div>
+            </section>
+            <details class="fv-card fv-details source-panel"><summary><span>PDF-dən çıxarılan mətn və məlumat<small>Orijinal mətn və cədvələ ötürülən sətirlər</small></span></summary><div class="fv-details-body"><div id="sourceText"></div><h4>Serverdən brauzerə gələn məhsul sətirləri (JSON)</h4><pre id="rawRows" class="raw-rows"></pre></div></details>
+          </div>
+          <aside class="fv-review-aside" aria-label="Təsdiq və ixrac">
+            <section class="fv-card"><div class="fv-card-head"><div><h2>Təsdiq və uçota ixrac</h2><p>Təsdiq serverdə bu versiyaya bağlanır.</p></div></div>
+              <div class="fv-card-body fv-stack" style="gap:14px">
+                <div class="fv-steptrack" aria-label="Proses"><span class="step active"><span>1</span>Oxundu</span><i></i><span class="step active"><span>2</span>Hesablandı</span><i></i><span id="stepApproval" class="step"><span>3</span>Təsdiq</span></div>
+                <div id="approvalState" class="fv-approval-state"><span class="fv-approval-ico" id="approvalIco">·</span><div><b id="approvalStateTitle">Yoxlanılır</b><small id="approvalHint" class="approval-hint">Əvvəlcə sənəddəki fərqləri yoxla.</small></div></div>
+                <div id="reasonBox" class="reason-box" hidden><label for="reason" id="reasonLabel">Dəyişikliyin səbəbi</label><textarea id="reason" class="fv-input" maxlength="600" rows="3" style="height:auto;padding:8px 11px" placeholder="Nəyi dəyişdin və hansı mənbəyə əsaslandın?"></textarea><small>Bu qeyd ixrac faylında saxlanacaq.</small></div>
+                <button id="approve" class="approve-button" type="button" disabled aria-describedby="approvalHint"><span class="approve-check">✓</span><span><b id="approveTitle">Yoxlamanı təsdiqlə</b><small id="approveSub">Serverdə bu versiyaya bağlanır</small></span></button>
+                <div class="fv-export-row"><button id="xlsx" class="fv-btn fv-btn-primary" type="button" disabled><svg class="i i-sm"><use href="#i-download"/></svg>Excel</button><button id="csv" class="fv-btn" type="button" disabled><svg class="i i-sm"><use href="#i-download"/></svg>CSV</button></div>
+                <p class="fv-hint" id="exportStatus">Təsdiq gözlənilir</p>
+              </div></section>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="loadingOverlay" class="loading-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="loadingText"><div class="loading-card"><h2 id="loadingText">PDF emal olunur…</h2><p id="loadingSub">Mərhələlər server cavabına əsasən yenilənir.</p><ol id="overlaySteps" class="fv-steps"></ol></div></div>
+
+  <dialog id="workspaceDialog" class="product-dialog fv-dialog"><div class="dlg-head"><span class="fv-ws-avatar" id="workspaceDialogInitials">XS</span><h2 id="workspaceDialogName">İş sahəm</h2><button class="fv-icon-btn" data-close-dialog="workspaceDialog" type="button" aria-label="Bağla"><svg class="i i-sm"><use href="#i-x"/></svg></button></div><div class="dlg-body"><p style="margin-bottom:12px">Bu versiyada hər hesabın bir iş sahəsi var. Bir neçə iş sahəsi arasında keçid və komanda dəvətləri mövcud deyil.</p><dl class="fv-kv"><dt>İstifadəçi</dt><dd id="workspaceDialogUser">—</dd><dt>İş sahəsi</dt><dd id="workspaceDialogCompany">—</dd><dt>Saxlanma</dt><dd>Bu kompüter (lokal)</dd></dl></div></dialog>
+
+  <dialog id="profileDialog" class="product-dialog fv-dialog"><div class="dlg-head"><span class="fv-avatar" id="profileInitials">F</span><h2 id="profileName">İstifadəçi</h2><button class="fv-icon-btn" data-close-dialog="profileDialog" type="button" aria-label="Bağla"><svg class="i i-sm"><use href="#i-x"/></svg></button></div><div class="dlg-body"><p id="profileDescription" style="margin-bottom:12px">Lokal istifadəçi profili.</p><dl class="fv-kv"><dt>E-poçt</dt><dd id="profileEmail">—</dd><dt>İş sahəsi</dt><dd id="profileCompany">—</dd></dl></div><div class="dlg-foot"><button id="profileHelp" class="fv-btn" type="button">Kömək mərkəzi</button><button id="logoutButton" class="fv-btn fv-btn-danger" type="button"><svg class="i i-sm"><use href="#i-logout"/></svg>Hesabdan çıx</button></div></dialog>
+
+  <dialog id="confirmDialog" class="product-dialog fv-dialog" aria-labelledby="confirmTitle"><div class="dlg-head"><h2 id="confirmTitle">Təsdiq et</h2></div><div class="dlg-body"><p id="confirmText"></p></div><div class="dlg-foot"><button id="confirmCancel" class="fv-btn" type="button">Ləğv et</button><button id="confirmOk" class="fv-btn fv-btn-danger" type="button">Davam et</button></div></dialog>
+</div>
+</div>
+</body>
+</html>

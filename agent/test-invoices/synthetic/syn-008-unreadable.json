@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "document_id": "SYN-008",
+  "source_documents": [
+    {
+      "document_id": "SYN-008",
+      "file_name": "syn-008-unreadable.pdf",
+      "media_type": "application/pdf",
+      "page_count": 1,
+      "sha256": null
+    }
+  ],
+  "extraction": {
+    "method": "synthetic_fixture",
+    "extractor": "tools/build_synthetic_fixtures.py",
+    "extracted_at": null,
+    "overall_readability": "unreadable",
+    "language_hint": null,
+    "notes": "Image-only page, heavy blur; no text layer and OCR unavailable."
+  },
+  "context": {
+    "jurisdiction": "XX-TEST",
+    "jurisdiction_source": "job_input",
+    "purchase_order_document_id": null
+  },
+  "header": {
+    "invoice_number": {
+      "value": null,
+      "raw_text": null,
+      "status": "unreadable",
+      "confidence": 0.0,
+      "source": {
+        "document_id": "SYN-008",
+        "page": 1,
+        "region": null
+      },
+      "notes": null
+    },
+    "invoice_date": {
+      "value": null,
+      "raw_text": null,
+      "status": "unreadable",
+      "confidence": 0.0,
+      "source": {
+        "document_id": "SYN-008",
+        "page": 1,
+        "region": null
+      },
+      "notes": null
+    },
+    "currency": {
+      "value": null,
+      "raw_text": null,
+      "status": "unreadable",
+      "confidence": 0.0,
+      "source": {
+        "document_id": "SYN-008",
+        "page": 1,
+        "region": null
+      },
+      "notes": null
+    },
+    "supplier_name": {
+      "value": null,
+      "raw_text": null,
+      "status": "unreadable",
+      "confidence": 0.0,
+      "source": {
+        "document_id": "SYN-008",
+        "page": 1,
+        "region": null
+      },
+      "notes": null
+    },
+    "supplier_tax_id": {
+      "value": null,
+      "raw_text": null,
+      "status": "unreadable",
+      "confidence": 0.0,
+      "source": {
+        "document_id": "SYN-008",
+        "page": 1,
+        "region": null
+      },
+      "notes": null
+    }
+  },
+  "line_items": [],
+  "totals": {
+    "grand_total": {
+      "value": null,
+      "raw_text": null,
+      "status": "unreadable",
+      "confidence": 0.0,
+      "source": {
+        "document_id": "SYN-008",
+        "page": 1,
+        "region": null
+      },
+      "notes": null
+    }
+  },
+  "extraction_issues": [
+    {
+      "field_path": "*",
+      "issue": "unreadable",
+      "note": "entire document unreadable"
+    }
+  ]
+}

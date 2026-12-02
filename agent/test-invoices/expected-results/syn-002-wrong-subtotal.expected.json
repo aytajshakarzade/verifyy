@@ -1,0 +1,19 @@
+{
+  "scenario": "syn-002-wrong-subtotal",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "ARITH_SUBTOTAL",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "ARITH_NET_TOTAL",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Printed subtotal 584.00 vs line sum 574.00. Because the net total (574.00) is printed separately, subtotal-minus-discount also disagrees with it, so one wrong printed number breaks two stated relationships.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

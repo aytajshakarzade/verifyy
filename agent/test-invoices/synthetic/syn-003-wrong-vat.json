@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "document_id": "SYN-003",
+  "source_documents": [
+    {
+      "document_id": "SYN-003",
+      "file_name": "syn-003.pdf",
+      "media_type": "application/pdf",
+      "page_count": 1,
+      "sha256": null
+    }
+  ],
+  "extraction": {
+    "method": "synthetic_fixture",
+    "extractor": "tools/build_synthetic_fixtures.py",
+    "extracted_at": null,
+    "overall_readability": "readable",
+    "language_hint": "en",
+    "notes": null
+  },
+  "context": {
+    "jurisdiction": "XX-TEST",
+    "jurisdiction_source": "job_input",
+    "purchase_order_document_id": null
+  },
+  "header": {
+    "invoice_number": {
+      "value": "SSS-2026-0103",
+      "raw_text": "SSS-2026-0103",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header, top right"
+      },
+      "notes": null
+    },
+    "invoice_date": {
+      "value": "2026-11-10",
+      "raw_text": "10.11.2026",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "due_date": {
+      "value": "2026-12-10",
+      "raw_text": "10.12.2026",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "currency": {
+      "value": "AZN",
+      "raw_text": "AZN",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "supplier_name": {
+      "value": "Synthetic Steel Supplies LLC",
+      "raw_text": "Synthetic Steel Supplies LLC",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header, top left"
+      },
+      "notes": null
+    },
+    "supplier_tax_id": {
+      "value": "TEST0000001",
+      "raw_text": "VÖEN: TEST0000001",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header, top left"
+      },
+      "notes": null
+    },
+    "supplier_bank_account": {
+      "value": "AZ00TEST00000000000000001234",
+      "raw_text": "AZ00 TEST 0000 0000 0000 0000 1234",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "footer"
+      },
+      "notes": null
+    },
+    "buyer_name": {
+      "value": "Example Industrial Plant JSC",
+      "raw_text": "Example Industrial Plant JSC",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header, buyer block"
+      },
+      "notes": null
+    },
+    "buyer_tax_id": {
+      "value": "TEST0000999",
+      "raw_text": "TEST0000999",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header, buyer block"
+      },
+      "notes": null
+    },
+    "po_reference": {
+      "value": "PO-7781",
+      "raw_text": "PO-7781",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    }
+  },
+  "line_items": [
+    {
+      "line_no": 1,
+      "item_code": {
+        "value": "SP-DN50",
+        "raw_text": "SP-DN50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Steel pipe DN50, 6 m",
+        "raw_text": "Steel pipe DN50, 6 m",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "10",
+        "raw_text": "10",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "pcs",
+        "raw_text": "pcs",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "45.50",
+        "raw_text": "45,50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "455.00",
+        "raw_text": "455,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 2,
+      "item_code": {
+        "value": "WE-3MM",
+        "raw_text": "WE-3MM",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Welding electrodes 3 mm, box",
+        "raw_text": "Welding electrodes 3 mm, box",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "4",
+        "raw_text": "4",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "box",
+        "raw_text": "box",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "12.75",
+        "raw_text": "12,75",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "51.00",
+        "raw_text": "51,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 3,
+      "item_code": {
+        "value": "SG-PAIR",
+        "raw_text": "SG-PAIR",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Safety gloves, pair",
+        "raw_text": "Safety gloves, pair",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "20",
+        "raw_text": "20",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "pair",
+        "raw_text": "pair",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "3.40",
+        "raw_text": "3,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "68.00",
+        "raw_text": "68,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-003",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      }
+    }
+  ],
+  "totals": {
+    "subtotal": {
+      "value": "574.00",
+      "raw_text": "574,00",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    },
+    "vat_breakdown": [
+      {
+        "rate": {
+          "value": "0.20",
+          "raw_text": "20%",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-003",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        },
+        "base": {
+          "value": "574.00",
+          "raw_text": "574,00",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-003",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        },
+        "vat": {
+          "value": "103.32",
+          "raw_text": "103,32",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-003",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        }
+      }
+    ],
+    "vat_total": {
+      "value": "103.32",
+      "raw_text": "103,32",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    },
+    "grand_total": {
+      "value": "677.32",
+      "raw_text": "677,32",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-003",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    }
+  },
+  "extraction_issues": []
+}

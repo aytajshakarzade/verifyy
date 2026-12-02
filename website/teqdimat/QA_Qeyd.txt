@@ -1,0 +1,32 @@
+FAKTURA VERIFY 4.0 — KEYFİYYƏT YOXLAMASI (02.12.2026)
+
+Yoxlama mühiti: ZIP təmiz qovluğa çıxarıldı, Python 3.13 (Linux), Google Chrome headless.
+Windows-da BASLAT.bat faylı dəyişdirilməyib; o, eyni "app.py" əmrini işə salır. Windows-un özündə ayrıca sınaq aparılmayıb.
+
+Avtomatlaşdırılmış testlər (python -m unittest discover -s tests -v)
+- 68/68 test keçdi (0 uğursuz). Əvvəlki 25 testdən heç biri silinməyib.
+- Yenilənmiş testlər və səbəbi:
+  * test_adjustment_held — ƏDV əlavə edilib, amma yekun dəyişməyib: indi səbəbi “ƏDV rejimi qeyri-müəyyəndir” (NEEDS_REVIEW). Hələ də təsdiqə hazır deyil.
+  * test_review_and_excel_csv, test_edit_note_and_revalidation — ixrac artıq serverdə /approve tələb edir; səbəb təsdiq zamanı yazılır.
+  * Workflow testləri hər test üçün təmiz demo iş sahəsi açır (Duplicate Guard qeydləri testləri bir-birinə bağlamasın).
+- Ssenarilər:
+  A. ƏDV-li düzgün faktura 134,10 + 24,14 = 158,24 → VERIFIED, təsdiq və ixrac işləyir.
+  B. 12 × 4,50 = 54,00, PDF-də 45,00 → DISCREPANCY, fərq 9,00; təsdiq və ixrac bloklanır.
+  C. Sətirlər 256,00, ara cəm 250,00 → DISCREPANCY, fərq 6,00.
+  D. Eyni faktura ikinci dəfə → Duplicate Guard xəbərdarlığı; əvvəlki ixrac edilibsə NEEDS_REVIEW, əsaslandırma ilə təsdiq.
+  Nümunələr: 01 → DISCREPANCY, 02 → VERIFIED, 03 → VERIFIED (20 sətir, 2 səhifə), 04 → VERIFIED.
+
+Brauzer sınağı (tests/ui_e2e_browser.py, Chrome headless): 76/76 — yeni dizayn: bütün səhifələr, naviqasiya, filtrlər, ixraclar, klaviatura, 6 ekran ölçüsü
+- Hər məhsul xanasının brauzerdə GÖRÜNƏN mətni yoxlanılır (ad, vahid, miqdar, qiymət, PDF məbləği): açıq, tünd və mobil görünüşdə.
+- ƏDV-li düzgün faktura (158,24) VERIFIED; ƏDV-li sətir səhvi (125,10 / 22,52 / 147,62 / 156,62 / 9,00) DISCREPANCY, təsdiq bağlı; ixrac edilən sətirlər ekrandakı ilə eynidir.
+- Demo giriş, HF-026 uyğunsuzluğu, bağlı təsdiq/ixrac, bütün məhsul sahələrinin doldurulması.
+- HF-031 təsdiqi, CSV və XLSX endirməsi (yekun 158,24, status VERIFIED faylda).
+- Miqdar dəyişəndə təsdiqin ləğvi, yenidən hesablama, geri qaytarma; davamlı düzəlişdə səbəb tələbi.
+- Duplicate Guard paneli, təsdiq qutusu + səbəb; çoxsəhifəli sənəd; jurnal; tünd mövzuda fayl yükləmə; mobil (390 px) görünüşdə səhifə daşması yoxdur.
+- JavaScript səhvi qeydə alınmayıb.
+
+Əhatə dairəsi
+- Lokal prototipdir; mərkəzi şirkət bazası, real vaxt komanda sinxronizasiyası və birbaşa ERP API inteqrasiyası yoxdur.
+- Mətn seçilə bilən PDF-lər dəstəklənir. Skan PDF üçün OCR ayrıca əlavə edilməlidir.
+- Fiko interfeys bələdçisidir, generativ AI agenti deyil. Lokal maliyyə hesablamaları deterministik qaydalarla aparılır.
+- Bu qovluqdakı təqdimat slaydları və demo videosu əvvəlki versiyanı göstərir.

@@ -1,0 +1,21 @@
+﻿invoice_number,invoice_date,supplier,currency,line_no,item_name,unit,quantity,unit_price,line_amount,source_page,invoice_subtotal,invoice_discount,invoice_vat,invoice_vat_rate,invoice_charges,invoice_total,recalculated_total,verification_status,approved_by,approved_at
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,1,İzolyasiya lenti,rulon,8,2.35,18.80,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,2,Metal şayba M8,qutu,3,12.40,37.20,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,3,Kabel bağı,paket,5,4.80,24.00,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,4,Ölçü lenti,ədəd,4,8.20,32.80,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,5,Təmizləyici parça,paket,6,3.25,19.50,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,6,İş eynəyi,ədəd,10,6.40,64.00,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,7,Montaj köpüyü,ədəd,3,9.90,29.70,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,8,Bolt M10,qutu,2,18.70,37.40,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,9,Qoruyucu əlcək,cüt,12,4.50,54.00,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,10,Yağ filtri,ədəd,2,24.60,49.20,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,11,Su filtri,ədəd,5,11.30,56.50,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,12,İş fənəri,ədəd,2,31.25,62.50,1,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,13,Rezin araqat,ədəd,20,1.20,24.00,2,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,14,Sənaye fırçası,ədəd,4,7.75,31.00,2,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,15,Siqnal lenti,rulon,2,11.75,23.50,2,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,16,Örtük materialı,metr,2.5,14.60,36.50,2,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,17,Marker,dəst,3,5.50,16.50,2,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,18,Kabel kanalı,metr,12,2.80,33.60,2,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,19,Plastik qutu,ədəd,4,6.10,24.40,2,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00
+ST-020,2026-12-02,Şimal Təchizat MMC,AZN,20,Qulaq qoruyucusu,cüt,3,15.20,45.60,2,720.70,0,,,0,720.70,720.70,VERIFIED,Demo istifadəçi,2026-12-02T05:52:32+00:00

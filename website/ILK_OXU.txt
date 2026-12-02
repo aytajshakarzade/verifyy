@@ -1,0 +1,42 @@
+FAKTURA | Aytac Şəkərzadə | Sənaye 4.0 Hakatonu 2026
+
+İŞƏ SALMA
+1. ZIP faylını sağ klik et və “Extract All / Hamısını çıxar” seç.
+2. Çıxarılan Faktura qovluğunda BASLAT.bat faylını iki dəfə aç.
+3. Brauzer açılan kimi əvvəlcə Faktura-nın landing page-i görünəcək. Məhsulun nə etdiyini bu səhifədə qısa izah et.
+4. “İş sahəsi yarat” seçərək adını, şirkət / iş sahəsi adını, e-poçtunu və şifrəni daxil et. Bu hesab həmin kompüterdə saxlanılır. İstəsən, “Daxil ol” ilə mövcud hesabına keç.
+5. Münsiflər üçün ən sürətli variant “Canlı demo ilə tanış ol” və ya giriş ekranındakı “Demo iş sahəsinə daxil ol” düyməsidir. Bu, demo profili açır və HF-026 nümunəsini avtomatik başladır.
+6. HF-026 fakturasında ilk sətri göstər: 12 × 4,50 = 54,00 AZN, PDF-də 45,00 AZN yazılıb. Status “Uyğunsuzluq”, fərq 9,00 AZN. Təsdiq və ixrac düymələri bağlıdır.
+7. “Fakturalara qayıt” seç və “ƏDV-li fakturanı tutuşdur” (HF-031) nümunəsini aç.
+8. “Maliyyə tutuşdurması” panelində göstər: Ara cəm 134,10 + ƏDV 24,14 = 158,24 AZN. Status “Təsdiqə hazırdır”. “Yoxlamanı təsdiqlə” düyməsinə kliklə — təsdiq serverdə qeydə alınır.
+9. “Excel endir” düyməsinə bas. Excel-də ERP, Yoxlama və Sətir yoxlaması vərəqlərini göstər.
+10. İstənilən miqdarı dəyiş: təsdiq dərhal ləğv olunur və sənəd yenidən hesablanır. Dəyəri geri qaytar.
+11. HF-031-i yenidən aç: Duplicate Guard əvvəl ixrac edilmiş fakturanı tanıyır və təsdiq üçün əsaslandırma tələb edir.
+12. Sonra “Çoxsəhifəli sənədi yoxla” nümunəsini aç: 2 səhifə, 20 məhsul, 720,70 AZN.
+
+LANDING, HESAB VƏ DASHBOARD
+Sayt ilk açılışda landing page göstərir. Yuxarıdakı “Daxil ol” mövcud hesab üçün, “İş sahəsi yarat” yeni lokal hesab üçündür. Qeydiyyatdan sonra şəxsi dashboard açılır. Dashboard-da İcmal, Fakturalar, Yeni yoxlama, Hesabatlar, Tənzimləmələr və Kömək mərkəzi bölmələri var. Profil menyusundan hesabdan çıxmaq mümkündür.
+
+HESAB HAQQINDA VACİB QEYD
+Qeydiyyat hesabı və yoxlama jurnalı (Duplicate Guard üçün) bu kompüterdə data/accounts.sqlite3 faylında saxlanılır. PDF-in özü saxlanmır. Şifrə açıq mətn kimi deyil, PBKDF2-HMAC-SHA256 hash formasında saxlanılır. Giriş cookie-si HttpOnly və SameSite=Strict-dir. Sessiya server prosesi işlədiyi müddətdə aktivdir və 12 saatdan sonra bitir; serveri bağlayıb yenidən açanda yenidən daxil olmaq tələb olunur. Bu hakaton versiyasıdır: bulud sinxronizasiyası, e-poçt təsdiqi və şifrəni e-poçtla bərpa funksiyası yoxdur. Demo hesabı üçün qeydiyyat tələb olunmur; hər demo girişi ayrıca qum qutusudur.
+
+TƏSDİQ DÜYMƏSİ NİYƏ BAĞLI OLA BİLƏR?
+Təsdiq yalnız “Təsdiqə hazırdır” statusunda aktivdir. “Uyğunsuzluq” — təsdiqlənmiş riyazi fərq var (məs. HF-026). “Yoxlama tələb olunur” — nəsə çatışmır, oxunmayıb və ya qeyri-müəyyəndir (məs. ƏDV-nin qiymətə daxil olub-olmadığı yazılmayıb, və ya əvvəl ixrac edilmiş faktura təkrar gəlib). Status panelindəki siyahı nəyin həll edilməli olduğunu göstərir. Sənəddə düzəliş etsən, təsdiqdən əvvəl səbəbi yazmalısan; təsdiqdən sonra edilən istənilən düzəliş təsdiqi ləğv edir.
+
+CƏDVƏLİ NECƏ OXUMALI?
+“PDF-dəki məbləğ” sütunu sənəddə yazılan məbləğdir. “Hesablanan” sütunu miqdar × vahid qiymət nəticəsidir. Narıncı sətir fərq olduğunu, qırıq çərçivəli “Oxunmadı” sahəsi isə PDF-dən oxunmayan dəyəri göstərir — sistem onu uydurmur. ƏDV, endirim və əlavə xərclər məhsul cədvəlində deyil, “Maliyyə tutuşdurması” panelində göstərilir.
+
+ÖZ PDF-İNİ YÜKLƏMƏK
+“PDF faylını seç” düyməsindən mətn seçilə bilən PDF yüklə. Limit 6 MB və 1–20 səhifədir. Skan edilmiş PDF üçün əvvəlcə OCR ilə mətnli PDF yaratmaq lazımdır.
+
+TEXNİKİ QEYD
+Python 3.11 və ya daha yeni versiya tələb olunur. Kitabxanalar paketə daxildir. Lokal rejimdə internet, pip install və ya API açarı tələb olunmur. Groq rejimi ayrıca API açarı ilə işləyir; bu rejimdə çıxarılan mətn bulud xidmətinə göndərilir. Mövcud .env dəyərləri olduğu kimi saxlanılıb.
+
+Demo zamanı qara terminal pəncərəsini bağlama. Brauzer açılmasa, terminalda göstərilən http://127.0.0.1 ünvanını Chrome-da aç. İş bitəndə terminalda Ctrl+C bas.
+
+Faydalı fayllar:
+teqdimat/Faktura_Teqdimat.pdf — təqdimat slaydları.
+teqdimat/Munsif_ucun_Gosteris.txt — demo ssenarisi və 4 meyar üzrə danışıq mətni.
+teqdimat/Faktura_Demo.mp4 — səssiz demo videosu.
+README.md — texniki izah, məhdudiyyətlər və testlər.
+TEHVIL_METNI.txt — layihənin qısa təsviri.

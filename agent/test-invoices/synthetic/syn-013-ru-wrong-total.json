@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "document_id": "SYN-013",
+  "source_documents": [
+    {
+      "document_id": "SYN-013",
+      "file_name": "syn-013.pdf",
+      "media_type": "application/pdf",
+      "page_count": 1,
+      "sha256": null
+    }
+  ],
+  "extraction": {
+    "method": "synthetic_fixture",
+    "extractor": "tools/build_synthetic_fixtures.py",
+    "extracted_at": null,
+    "overall_readability": "readable",
+    "language_hint": "ru",
+    "notes": null
+  },
+  "context": {
+    "jurisdiction": "XX-TEST",
+    "jurisdiction_source": "job_input",
+    "purchase_order_document_id": null
+  },
+  "header": {
+    "invoice_number": {
+      "value": "СФ-2026/0457",
+      "raw_text": "СФ-2026/0457",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header, top right"
+      },
+      "notes": null
+    },
+    "invoice_date": {
+      "value": "2026-11-20",
+      "raw_text": "20.11.2026",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "due_date": {
+      "value": "2026-12-20",
+      "raw_text": "20.12.2026",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "currency": {
+      "value": "RUB",
+      "raw_text": "RUB",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    },
+    "supplier_name": {
+      "value": "ООО Синтетик Металл",
+      "raw_text": "ООО Синтетик Металл",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header, top left"
+      },
+      "notes": null
+    },
+    "supplier_tax_id": {
+      "value": "TEST0000004",
+      "raw_text": "VÖEN: TEST0000004",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header, top left"
+      },
+      "notes": null
+    },
+    "supplier_bank_account": {
+      "value": "AZ00TEST00000000000000007777",
+      "raw_text": "AZ00 TEST 0000 0000 0000 0000 7777",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "footer"
+      },
+      "notes": null
+    },
+    "buyer_name": {
+      "value": "Example Industrial Plant JSC",
+      "raw_text": "Example Industrial Plant JSC",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header, buyer block"
+      },
+      "notes": null
+    },
+    "buyer_tax_id": {
+      "value": "TEST0000999",
+      "raw_text": "TEST0000999",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header, buyer block"
+      },
+      "notes": null
+    },
+    "po_reference": {
+      "value": "ЗК-118",
+      "raw_text": "ЗК-118",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "header"
+      },
+      "notes": null
+    }
+  },
+  "line_items": [
+    {
+      "line_no": 1,
+      "item_code": {
+        "value": "RU-01",
+        "raw_text": "RU-01",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Труба стальная 57x3,5",
+        "raw_text": "Труба стальная 57x3,5",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "25",
+        "raw_text": "25",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "м",
+        "raw_text": "м",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "18.40",
+        "raw_text": "18,40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "460.00",
+        "raw_text": "460,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 1"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 2,
+      "item_code": {
+        "value": "RU-02",
+        "raw_text": "RU-02",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Задвижка Ду50",
+        "raw_text": "Задвижка Ду50",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "2",
+        "raw_text": "2",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "шт",
+        "raw_text": "шт",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "125.00",
+        "raw_text": "125,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "250.00",
+        "raw_text": "250,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 2"
+        },
+        "notes": null
+      }
+    },
+    {
+      "line_no": 3,
+      "item_code": {
+        "value": "RU-03",
+        "raw_text": "RU-03",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "description": {
+        "value": "Прокладка паронитовая",
+        "raw_text": "Прокладка паронитовая",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "quantity": {
+        "value": "40",
+        "raw_text": "40",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "unit": {
+        "value": "шт",
+        "raw_text": "шт",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "unit_price": {
+        "value": "1.75",
+        "raw_text": "1,75",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "vat_rate": {
+        "value": "0.20",
+        "raw_text": "20%",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      },
+      "line_net": {
+        "value": "70.00",
+        "raw_text": "70,00",
+        "status": "present",
+        "confidence": 0.98,
+        "source": {
+          "document_id": "SYN-013",
+          "page": 1,
+          "region": "table row 3"
+        },
+        "notes": null
+      }
+    }
+  ],
+  "totals": {
+    "subtotal": {
+      "value": "780.00",
+      "raw_text": "780,00",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    },
+    "vat_breakdown": [
+      {
+        "rate": {
+          "value": "0.20",
+          "raw_text": "20%",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-013",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        },
+        "base": {
+          "value": "780.00",
+          "raw_text": "780,00",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-013",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        },
+        "vat": {
+          "value": "156.00",
+          "raw_text": "156,00",
+          "status": "present",
+          "confidence": 0.98,
+          "source": {
+            "document_id": "SYN-013",
+            "page": 1,
+            "region": "totals"
+          },
+          "notes": null
+        }
+      }
+    ],
+    "vat_total": {
+      "value": "156.00",
+      "raw_text": "156,00",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    },
+    "grand_total": {
+      "value": "946.00",
+      "raw_text": "946,00",
+      "status": "present",
+      "confidence": 0.98,
+      "source": {
+        "document_id": "SYN-013",
+        "page": 1,
+        "region": "totals"
+      },
+      "notes": null
+    }
+  },
+  "extraction_issues": []
+}

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: faktura-verify
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: FV_ENV
+        value: production
+      - key: FV_COOKIE_SECURE
+        value: '1'
+      - key: FV_SECRET_KEY
+        generateValue: true
+      - key: FV_WORKER_THREADS
+        value: '1'
+      - key: FV_DATA_DIR
+        value: /data
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

@@ -1,0 +1,29 @@
+Layihə adı
+Faktura — Hesab-faktura nəzarətçisi
+
+İştirakçı
+Aytac Şəkərzadə
+
+Çağırış
+02 — Hesab-faktura məlumatlarının əl ilə yazılması
+
+Qısa təsvir
+Faktura hesab-fakturanın mətnli PDF versiyasını oxuyaraq sənəd məlumatlarını və məhsul sətirlərini strukturlaşdırılmış cədvələ çevirir. Sistem üç ixtisaslaşmış mərhələdən istifadə edir: sənəd oxuyucu sahələri çıxarır, maliyyə yoxlayıcısı miqdar × vahid qiymət hesabını və yekunları yoxlayır, uçot nəzarətçisi məcburi sahələri və ixrac şərtlərini yoxlayır. Nəticə uyğun deyilsə, təsdiq və ixrac bloklanır. Əməkdaş orijinal sənədlə yoxlayıb təsdiqlədikdən sonra ERP üçün Excel və ya CSV faylı yaradır.
+
+Versiya 3.0
+Tam maliyyə tutuşdurması (Ara cəm − Endirim + ƏDV + Əlavə xərclər = Yekun, Decimal ilə), üç status (Təsdiqə hazırdır / Yoxlama tələb olunur / Uyğunsuzluq), serverdə sənəd versiyasına bağlanan təsdiq və işləyən Duplicate Guard.
+
+Yenilik və yanaşma
+Fərq təkcə PDF-dən məlumat çıxarmaqda deyil: sistem çıxardığı məlumatı yenidən hesablayır, sənəddəki nəticə ilə müqayisə edir və uyğunsuzluğu təsdiqdən əvvəl dayandırır. Lokal rejimdə sənəd kompüterdən çıxmır. Alternativ Groq rejimi strukturlaşdırılmış çıxarış üçün bulud modelindən istifadə edə bilər.
+
+Nümayiş nəticələri
+1. HF-026: 12 × 4,50 AZN hesablaması 54,00 AZN edir, PDF-də isə 45,00 AZN göstərilib. Sistem 9,00 AZN fərqi tapır və təsdiqi bloklayır.
+2. HF-026-R1: düzəliş edilmiş sınaq fakturasında 4 məhsul sətri və 134,10 AZN yekun yoxlamadan keçir.
+3. ST-020: fərqli sütun düzülüşü olan iki səhifəli sənəddən 20 məhsul sətri çıxarılır, 720,70 AZN yekun yoxlanır.
+4. HF-031: ara cəm 134,10 + ƏDV 18% 24,14 = 158,24 AZN — ƏDV düzgün tutuşdurulur və sənəd təsdiqə hazırdır.
+
+Praktik nəticə
+Məhsul məlumatlarının əl ilə yazılması azalır, riyazi uyğunsuzluqlar uçota düşməzdən əvvəl görünür və ixrac faylında ERP cədvəli ilə yanaşı yoxlama və dəyişiklik izi saxlanır. Son qərar əməkdaşın təsdiqindən sonra verilir.
+
+İşə salma
+ZIP-i çıxarın və Python 3.11+ olan Windows kompüterində BASLAT.bat faylını açın. Lokal rejim internet və API açarı tələb etmir. Alternativ Groq rejimi şəxsi API açarı ilə qoşulur.

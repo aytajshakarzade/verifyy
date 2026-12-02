@@ -1,0 +1,4 @@
+# Optional OCR fallback that needs no separate program (pip only, works offline after install).
+# Used only when Tesseract is not installed. Its bundled model reads Latin letters and digits;
+# it does NOT reliably read Cyrillic or the Azerbaijani letter "ə". Prefer Tesseract with aze+rus+eng.
+rapidocr-onnxruntime>=1.2

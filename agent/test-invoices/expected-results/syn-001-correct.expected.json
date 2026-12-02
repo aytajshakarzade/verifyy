@@ -1,0 +1,8 @@
+{
+  "scenario": "syn-001-correct",
+  "overall_status": "NO_ISSUES_FOUND",
+  "expected_findings": [],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Arithmetic, VAT rate (synthetic rules), PO and history checks all consistent.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

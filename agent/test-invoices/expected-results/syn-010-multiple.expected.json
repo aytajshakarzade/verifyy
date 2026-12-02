@@ -1,0 +1,44 @@
+{
+  "scenario": "syn-010-multiple",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "ARITH_LINE_NET",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "VAT_RATE_NOT_ALLOWED",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "DATE_DUE_BEFORE_INVOICE",
+      "category": "MISMATCH",
+      "severity": "MEDIUM"
+    },
+    {
+      "rule_code": "PO_QTY_OVER",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "PO_PRICE_OVER",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "PO_ITEM_NOT_ORDERED",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "RISK_BANK_ACCOUNT_CHANGED",
+      "category": "POTENTIAL_RISK",
+      "severity": "HIGH"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "Line 1 net 465.00 vs 10 x 45.50 = 455.00; delivery line at 15% (not in synthetic rate table) and not on PO; electrodes 4 vs PO 3; gloves 3.60 vs PO 3.40; due date before invoice date; bank account differs from history.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}

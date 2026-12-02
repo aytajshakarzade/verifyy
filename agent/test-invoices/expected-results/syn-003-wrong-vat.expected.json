@@ -1,0 +1,14 @@
+{
+  "scenario": "syn-003-wrong-vat",
+  "overall_status": "ISSUES_FOUND",
+  "expected_findings": [
+    {
+      "rule_code": "VAT_AMOUNT",
+      "category": "MISMATCH",
+      "severity": "HIGH"
+    }
+  ],
+  "comparison_rule": "Findings with severity INFO are ignored; all other findings must match this list exactly (as a multiset of rule_code/category/severity).",
+  "rationale": "VAT 103.32 printed; 574.00 x 0.20 = 114.80. VAT total and grand total are consistent with the wrong VAT, so only the VAT amount check fails.",
+  "authored": "by hand from the scenario definition, before running the engine"
+}
